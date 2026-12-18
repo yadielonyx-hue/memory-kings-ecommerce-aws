@@ -1,0 +1,3426 @@
+{#
+/**
+ * @file
+ * Memory Kings Perú — Edición Especial Navidad E-Commerce Completo (Drupal 10)
+ */
+#}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --xmas-bg: #090d16;
+    --xmas-surface: #0f172a;
+    --xmas-card: #151e32;
+    --xmas-red: #0284c7;
+    --xmas-red-dark: #0369a1;
+    --xmas-gold: #38bdf8;
+    --xmas-text: #f8fafc;
+    --xmas-muted: #cbd5e1;
+    --xmas-border: rgba(56, 189, 248, 0.25);
+  }
+
+  #toolbar-administration, .toolbar, .toolbar-bar {
+    z-index: 99999 !important;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    background-color: var(--xmas-bg) !important;
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(14, 165, 233, 0.12) 0%, transparent 42%),
+      radial-gradient(circle at 82% 18%, rgba(37, 99, 235, 0.10) 0%, transparent 40%),
+      radial-gradient(circle at 50% 85%, rgba(15, 23, 42, 0.4) 0%, transparent 45%) !important;
+    color: var(--xmas-text) !important;
+    margin: 0 !important;
+    overflow-x: hidden;
+  }
+
+  .mk-snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+    overflow: hidden;
+  }
+  .mk-snowflake {
+    position: absolute;
+    top: -10px;
+    color: rgba(255, 255, 255, 0.6);
+    user-select: none;
+    animation: mkSnowFall linear infinite;
+  }
+  @keyframes mkSnowFall {
+    0% { transform: translateY(-10vh) translateX(0); opacity: 0.85; }
+    100% { transform: translateY(105vh) translateX(25px); opacity: 0.15; }
+  }
+
+  .page-wrapper, #page-wrapper, #main-wrapper, .layout-main-wrapper, .layout-main, .main-content {
+    max-width: 100% !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+  .social-bar, .sticky-header-toggle, .site-header {
+    display: none !important;
+  }
+  .main-content__container {
+    max-width: 1280px !important;
+    margin: 0 auto !important;
+    padding: 24px 20px !important;
+    position: relative;
+    z-index: 30;
+  }
+
+  .mk-xmas-lights {
+    height: 5px;
+    width: 100%;
+    background: repeating-linear-gradient(
+      90deg,
+      #d92638 0px, #d92638 24px,
+      #f5c451 24px, #f5c451 48px,
+      #10b981 48px, #10b981 72px,
+      #38bdf8 72px, #38bdf8 96px
+    );
+  }
+
+  .mk-header {
+    background: linear-gradient(180deg, #0f172a 0%, #090d16 100%);
+    border-bottom: 1px solid var(--xmas-border);
+    position: relative;
+    z-index: 50;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  }
+  .mk-topbar {
+    background: linear-gradient(90deg, #0b1120 0%, #1e293b 50%, #0b1120 100%);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+    padding: 7px 20px;
+    font-size: 0.8rem;
+    color: #fff;
+  }
+  .mk-topbar-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .mk-topbar a {
+    color: var(--xmas-gold) !important;
+    text-decoration: none !important;
+    margin-left: 14px;
+    font-weight: 600;
+  }
+
+  .mk-nav-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .mk-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none !important;
+  }
+  .mk-brand-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+    border: 2px solid var(--xmas-gold);
+    color: var(--xmas-gold);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 900;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mk-brand-name {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #ffffff;
+    display: block;
+    line-height: 1.05;
+  }
+  .mk-brand-sub {
+    font-size: 0.72rem;
+    color: var(--xmas-gold);
+    font-weight: 600;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .mk-search {
+    flex: 1;
+    max-width: 330px;
+    min-width: 200px;
+  }
+  .mk-search input {
+    width: 100%;
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid var(--xmas-border);
+    color: #fff;
+    padding: 9px 15px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    outline: none;
+  }
+  .mk-search input:focus {
+    border-color: var(--xmas-gold);
+  }
+
+  .mk-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mk-nav-item {
+    color: #f1f5f9 !important;
+    text-decoration: none !important;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .mk-nav-item:hover {
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--xmas-gold) !important;
+  }
+  .mk-cart-btn {
+    background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+    border: 1px solid var(--xmas-gold);
+    color: #ffffff !important;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mk-cart-count {
+    background: var(--xmas-gold);
+    color: #071611;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+
+  /* Hero Navideño */
+  .mk-hero {
+    background:
+      radial-gradient(circle at 80% 30%, rgba(14, 165, 233, 0.16) 0%, transparent 48%),
+      linear-gradient(135deg, #090d16 0%, #0f172a 60%, #172554 100%);
+    border-bottom: 2px solid var(--xmas-border);
+    position: relative;
+    z-index: 30;
+  }
+  .mk-hero-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 46px 20px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 36px;
+    align-items: center;
+  }
+  @media (max-width: 900px) {
+    .mk-hero-inner {
+      grid-template-columns: 1fr;
+    }
+  }
+  .mk-tag {
+    display: inline-block;
+    background: rgba(14, 165, 233, 0.16);
+    color: var(--xmas-gold);
+    border: 1px solid var(--xmas-gold);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .mk-hero h1 {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 2.65rem;
+    font-weight: 900;
+    line-height: 1.16;
+    color: #ffffff !important;
+    margin: 0 0 14px 0;
+  }
+  .mk-hero h1 span {
+    color: var(--xmas-gold);
+  }
+  .mk-hero p {
+    font-size: 1.02rem;
+    color: #e2e8f0;
+    line-height: 1.65;
+    margin-bottom: 24px;
+  }
+  .mk-btn-gold {
+    background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+    color: #ffffff !important;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    text-decoration: none !important;
+    display: inline-block;
+    margin-right: 10px;
+    cursor: pointer;
+    border: none;
+  }
+  .mk-btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--xmas-border);
+    color: #ffffff !important;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none !important;
+    display: inline-block;
+  }
+  .mk-hero-card {
+    background: linear-gradient(145deg, #151e32 0%, #0f172a 100%);
+    border: 2px solid var(--xmas-gold);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    position: relative;
+  }
+  .mk-hero-ribbon {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: var(--xmas-red);
+    color: #fff;
+    border: 1px solid var(--xmas-gold);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+  .mk-hero-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+
+  .mk-xmas-strip {
+    background: #0f172a;
+    border-bottom: 1px solid var(--xmas-border);
+    padding: 12px 20px;
+    position: relative;
+    z-index: 30;
+  }
+  .mk-xmas-strip-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.85rem;
+    color: #e2e8f0;
+  }
+
+  /* Catálogo */
+  .mk-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 26px 0 22px 0;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--xmas-border);
+  }
+  .mk-filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .mk-filter-btn {
+    background: var(--xmas-surface);
+    border: 1px solid var(--xmas-border);
+    color: #e2e8f0;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .mk-filter-btn.active, .mk-filter-btn:hover {
+    background: var(--xmas-red);
+    color: #ffffff;
+    border-color: var(--xmas-gold);
+  }
+
+  .mk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 22px;
+    margin-bottom: 42px;
+  }
+  .mk-card {
+    background: var(--xmas-card);
+    border: 1px solid var(--xmas-border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.22s, border-color 0.22s;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+  }
+  .mk-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--xmas-gold);
+  }
+  .mk-card-img {
+    height: 195px;
+    background: #090d16;
+    position: relative;
+  }
+  .mk-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .mk-xmas-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--xmas-red);
+    color: #ffffff;
+    border: 1px solid var(--xmas-gold);
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .mk-stock-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(9, 13, 22, 0.9);
+    color: var(--xmas-gold);
+    border: 1px solid var(--xmas-border);
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .mk-card-body {
+    padding: 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mk-sku {
+    font-size: 0.73rem;
+    color: var(--xmas-gold);
+    font-weight: 700;
+  }
+  .mk-card-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #ffffff !important;
+    margin: 6px 0 8px 0;
+    line-height: 1.35;
+  }
+  .mk-specs-list {
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .mk-card-foot {
+    border-top: 1px solid rgba(245, 196, 81, 0.18);
+    padding-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .mk-price {
+    font-size: 1.22rem;
+    font-weight: 800;
+    color: var(--xmas-gold);
+    display: block;
+  }
+  .mk-usd {
+    font-size: 0.75rem;
+    color: #94a3b8;
+  }
+  .mk-add {
+    background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+    color: #fff;
+    border: 1px solid var(--xmas-gold);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+  .mk-add:hover {
+    background: #0369a1;
+  }
+
+  .mk-drupal-box {
+    background: var(--xmas-surface);
+    border: 1px solid var(--xmas-border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 36px;
+    color: #f1f5f9 !important;
+  }
+  .mk-drupal-box h1, .mk-drupal-box h2, .mk-drupal-box h3, .mk-drupal-box h4 {
+    color: var(--xmas-gold) !important;
+  }
+  .mk-drupal-box a {
+    color: var(--xmas-gold) !important;
+  }
+  .mk-drupal-box table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #0f172a !important;
+    color: #f8fafc !important;
+  }
+  .mk-drupal-box thead tr, .mk-drupal-box th {
+    background: #1e293b !important;
+    color: var(--xmas-gold) !important;
+  }
+  .mk-drupal-box tbody tr {
+    background: #0f172a !important;
+  }
+  .mk-drupal-box tbody tr:nth-child(even) {
+    background: #151e32 !important;
+  }
+  .mk-drupal-box td {
+    color: #f1f5f9 !important;
+    vertical-align: middle;
+  }
+  .mk-drupal-box td .mk-add {
+    white-space: nowrap;
+  }
+
+  /* Carrito Completo Lateral + Checkout Modal */
+  .mk-drawer {
+    position: fixed;
+    top: 75px;
+    right: -430px;
+    width: 390px;
+    max-width: 94vw;
+    max-height: calc(100vh - 165px);
+    overflow-y: auto;
+    background: #0f172a;
+    border: 2px solid var(--xmas-gold);
+    border-radius: 16px 0 0 16px;
+    padding: 20px;
+    z-index: 9500;
+    transition: right 0.28s ease;
+    box-shadow: -15px 15px 45px rgba(0,0,0,0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mk-drawer.open {
+    right: 0;
+  }
+  .mk-qty-btn {
+    background: #151e32;
+    border: 1px solid var(--xmas-border);
+    color: #fff;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .mk-checkout-input {
+    width: 100%;
+    background: #090d16;
+    border: 1px solid var(--xmas-border);
+    color: #fff;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+  }
+
+  .mk-footer {
+    background: #060910;
+    border-top: 2px solid var(--xmas-border);
+    padding: 44px 20px 28px 20px;
+    margin-top: 48px;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+    position: relative;
+    z-index: 30;
+  }
+  .mk-footer-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 30px;
+  }
+  .mk-footer h4 {
+    color: var(--xmas-gold);
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+  .mk-footer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1.9;
+  }
+  .mk-footer a {
+    color: #cbd5e1 !important;
+    text-decoration: none !important;
+  }
+
+  /* Modales Empresariales (Tracking, Admin ERP, Comparador, Boleta/Factura SUNAT) */
+  .mk-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 10, 8, 0.85);
+    backdrop-filter: blur(5px);
+    z-index: 9800;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  .mk-modal-backdrop.open {
+    display: flex;
+  }
+  .mk-modal-box {
+    background: #0f172a;
+    border: 2px solid var(--xmas-gold);
+    border-radius: 18px;
+    width: 100%;
+    max-width: 980px;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 24px;
+    color: #f8fafc;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+    position: relative;
+  }
+  .mk-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .mk-kpi-card {
+    background: #151e32;
+    border: 1px solid var(--xmas-border);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .mk-kpi-val {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--xmas-gold);
+    margin-top: 4px;
+  }
+  .mk-step-track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 18px 0;
+  }
+  .mk-step-item {
+    background: #090d16;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: #94a3b8;
+  }
+  .mk-step-item.done {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: #10b981;
+    color: #ecfdf5;
+    font-weight: 700;
+  }
+  .mk-step-item.current {
+    background: rgba(245, 196, 81, 0.2);
+    border: 2px solid var(--xmas-gold);
+    color: var(--xmas-gold);
+    font-weight: 800;
+    box-shadow: 0 0 18px rgba(245, 196, 81, 0.25);
+  }
+  .mk-cmp-btn {
+    background: rgba(245, 196, 81, 0.12);
+    border: 1px solid var(--xmas-border);
+    color: var(--xmas-gold);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .mk-cmp-btn.active {
+    background: var(--xmas-gold);
+    color: #071611;
+  }
+  .mk-curr-btn {
+    background: #151e32;
+    border: 1px solid var(--xmas-gold);
+    color: var(--xmas-gold);
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* Impresión limpia en 1 sola hoja (Boleta / Factura Electrónica SUNAT) */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    html, body {
+      background: #ffffff !important;
+      background-image: none !important;
+      color: #0f172a !important;
+      height: auto !important;
+      overflow: visible !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    #toolbar-administration, .toolbar, .toolbar-bar,
+    .mk-snow-container, .mk-header, .mk-hero, .mk-xmas-strip,
+    .main-content__container, .mk-drawer, .mk-footer,
+    .chat-window-wrapper, #mk-tracking-modal, #mk-admin-modal,
+    #mk-compare-modal, .mk-no-print {
+      display: none !important;
+    }
+    #mk-invoice-modal {
+      position: static !important;
+      display: block !important;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      overflow: visible !important;
+    }
+    #mk-invoice-modal .mk-modal-box {
+      position: static !important;
+      max-width: 100% !important;
+      max-height: none !important;
+      overflow: visible !important;
+      box-shadow: none !important;
+      margin: 0 auto !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+  }
+</style>
+
+
+
+
+<style>
+  .block-system-powered-by-block, #block-olivero-powered, [id*='powered'] { display: none !important; }
+  /* ===== ANUNCIOS Y PROMOCIONES ===== */
+  .mk-ad-bar { background: linear-gradient(90deg, #0369a1 0%, #0284c7 50%, #0369a1 100%); color: #fff; text-align: center; padding: 9px 44px; font-size: 0.86rem; font-weight: 700; position: relative; z-index: 60; border-bottom: 1px solid #38bdf8; min-height: 20px; }
+  .mk-ad-bar span.mk-ad-msg { display: inline-block; transition: opacity .35s; }
+  .mk-ad-bar button { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: #fff; font-size: 1.05rem; cursor: pointer; }
+  .mk-ad-bar a { color: #fde68a !important; text-decoration: underline !important; margin-left: 8px; }
+  .mk-ad-carousel { max-width: 1280px; margin: 22px auto 6px auto; padding: 0 20px; position: relative; z-index: 30; }
+  .mk-ad-track { position: relative; height: 190px; border-radius: 18px; overflow: hidden; border: 1px solid var(--xmas-border); box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+  .mk-ad-slide { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 68px; opacity: 0; visibility: hidden; transition: opacity .6s; }
+  .mk-ad-slide.active { opacity: 1; visibility: visible; }
+  .mk-ad-slide.s1 { background: linear-gradient(110deg, #0c4a6e 0%, #0369a1 55%, #0ea5e9 100%); }
+  .mk-ad-slide.s2 { background: linear-gradient(110deg, #1e1b4b 0%, #4338ca 55%, #6366f1 100%); }
+  .mk-ad-slide.s3 { background: linear-gradient(110deg, #064e3b 0%, #047857 55%, #10b981 100%); }
+  .mk-ad-tag { display: inline-block; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.55); padding: 3px 12px; border-radius: 999px; font-size: .74rem; font-weight: 800; color: #fff; margin-bottom: 8px; }
+  .mk-ad-title { font-size: 1.9rem; font-weight: 900; color: #fff; line-height: 1.15; margin: 0 0 6px 0; }
+  .mk-ad-sub { font-size: .95rem; color: #e0f2fe; margin: 0 0 12px 0; }
+  .mk-ad-cta { display: inline-block; background: #fff; color: #0f172a !important; font-weight: 800; padding: 9px 20px; border-radius: 999px; font-size: .85rem; text-decoration: none !important; cursor: pointer; border: none; }
+  .mk-ad-big { font-size: 4.2rem; font-weight: 900; color: rgba(255,255,255,.95); text-shadow: 0 6px 24px rgba(0,0,0,.35); white-space: nowrap; }
+  .mk-ad-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
+  .mk-ad-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.45); border: none; cursor: pointer; padding: 0; }
+  .mk-ad-dot.active { background: #fff; width: 26px; border-radius: 99px; }
+  .mk-ad-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(9,13,22,.55); color: #fff; border: 1px solid rgba(255,255,255,.4); width: 38px; height: 38px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; z-index: 5; }
+  .mk-ad-arrow.prev { left: 14px; } .mk-ad-arrow.next { right: 14px; }
+  .mk-offer-tag { position: absolute; bottom: 10px; left: 10px; background: linear-gradient(135deg, #ef4444, #f97316); color: #fff; font-size: .72rem; font-weight: 900; padding: 4px 11px; border-radius: 999px; border: 1px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,.4); }
+  .mk-ad-popup-back { display: none; position: fixed; inset: 0; background: rgba(3,8,20,.78); backdrop-filter: blur(4px); z-index: 9850; align-items: center; justify-content: center; padding: 18px; }
+  .mk-ad-popup-back.open { display: flex; }
+  .mk-ad-popup { background: linear-gradient(145deg, #0f172a 0%, #172554 100%); border: 2px solid #38bdf8; border-radius: 20px; max-width: 460px; width: 100%; padding: 30px 28px; text-align: center; position: relative; box-shadow: 0 25px 60px rgba(0,0,0,.8); color: #fff; }
+  .mk-ad-popup h3 { font-size: 1.55rem; font-weight: 900; margin: 6px 0 8px 0; color: #fff; }
+  .mk-ad-popup p { color: #cbd5e1; font-size: .92rem; margin: 0 0 14px 0; }
+  .mk-ad-coupon { display: inline-block; border: 2px dashed #38bdf8; color: #38bdf8; font-weight: 900; font-size: 1.4rem; letter-spacing: 2px; padding: 8px 22px; border-radius: 10px; margin-bottom: 16px; }
+  .mk-ad-popup-x { position: absolute; top: 10px; right: 14px; background: none; border: none; color: #cbd5e1; font-size: 1.3rem; cursor: pointer; }
+  @media (max-width: 700px) {
+    .mk-ad-bar { font-size: .74rem; padding: 8px 34px; }
+    .mk-ad-track { height: 210px; }
+    .mk-ad-slide { padding: 0 20px; }
+    .mk-ad-big { display: none; }
+    .mk-ad-title { font-size: 1.25rem; }
+    .mk-ad-sub { font-size: .8rem; }
+    .mk-ad-arrow { display: none; }
+  }
+  @media print { .mk-ad-bar, .mk-ad-carousel, .mk-ad-popup-back, .mk-offer-tag { display: none !important; } }
+</style>
+
+<!-- BARRA DE ANUNCIOS SUPERIOR -->
+<div class="mk-ad-bar" id="mk-ad-bar">
+  <span class="mk-ad-msg" id="mk-ad-msg"></span>
+  <button type="button" aria-label="Cerrar anuncio" onclick="document.getElementById('mk-ad-bar').style.display='none'">&#10005;</button>
+</div>
+
+<!-- CABECERA -->
+<header class="mk-header">
+  
+  <div class="mk-topbar">
+    <div class="mk-topbar-inner">
+      <div><strong>Memory Kings Perú S.A.C.</strong> — RUC: 20506789123 | T.C. SUNAT: <strong>S/ 3.75</strong> | Sedes: Miraflores y Centro de Lima</div>
+      <div>
+        <span>Central: (01) 425-9900</span>
+        {% if logged_in %}
+          <a href="javascript:void(0)" onclick="mkOpenAdminOrders()" style="background:#0284c7; color:#ffffff !important; padding:3px 10px; border-radius:99px; font-weight:800;">⚙️ Panel Administrativo</a>
+          <a href="/admin/content">Panel Contenido</a>
+          <a href="/admin/content/block">Bloques</a>
+          <a href="/user/logout">Salir</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="mk-nav-wrap">
+    <a href="/" class="mk-brand">
+      <div class="mk-brand-box">MK</div>
+      <div>
+        <span class="mk-brand-name">Memory Kings Perú</span>
+        <span class="mk-brand-sub">Hardware Profesional • Laptops, Workstations &amp; Servidores</span>
+      </div>
+    </a>
+
+    <div class="mk-search" style="position:relative;">
+      <input type="text" id="mk-search-input" autocomplete="off" placeholder="Buscar laptop, RTX, Ryzen, monitor, código..." oninput="mkFilter()" onkeydown="if(event.key==='Enter'){event.preventDefault(); mkJumpToResults();}" />
+      <div id="mk-search-dropdown" style="display:none; position:absolute; top:calc(100% + 6px); left:0; width:420px; max-width:92vw; max-height:380px; overflow-y:auto; background:#091d16; border:2px solid var(--xmas-gold); border-radius:14px; box-shadow:0 18px 45px rgba(0,0,0,0.85); z-index:9900; padding:10px;"></div>
+    </div>
+
+    <nav class="mk-nav-links">
+      <a href="/" class="mk-nav-item">Inicio</a>
+      <a href="/catalogo" class="mk-nav-item">Catálogo</a>
+      <a href="/servicios-ti" class="mk-nav-item">Servicios TI</a>
+      <a href="/contacto" class="mk-nav-item">Tiendas</a>
+      <a href="javascript:void(0)" onclick="mkOpenTracking()" class="mk-nav-item" style="border:1px solid rgba(245,196,81,0.45); color:var(--xmas-gold) !important;">🚚 Seguimiento</a>
+      <button type="button" class="mk-cmp-btn" onclick="mkOpenCompareModal()" title="Comparar equipos lado a lado">
+        ⚖️ Comparar (<span id="mk-cmp-count">0</span>)
+      </button>
+      <button type="button" class="mk-curr-btn" id="mk-curr-btn" onclick="mkToggleCurrency()" title="Cambiar moneda Soles / Dólares">
+        🇵🇪 S/ PEN
+      </button>
+      <button type="button" class="mk-cart-btn" onclick="mkToggleCart()">
+        🛒 Carrito <span class="mk-cart-count" id="mk-count">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+{% if is_front %}
+  <section class="mk-hero">
+    <div class="mk-hero-inner">
+      <div>
+        <span class="mk-tag">DISTRIBUIDOR AUTORIZADO EN PERÚ • ENVÍOS A NIVEL NACIONAL</span>
+        <h1>Tecnología de Alto Rendimiento para <span>Ingeniería y Empresas</span></h1>
+        <p>
+          Encuentra laptops de alto rendimiento, estaciones de trabajo, monitores profesionales y servidores corporativos con garantía oficial en el Perú. ¿Necesitas asesoría? Nuestro asesor comercial en línea te atiende en tiempo real.
+        </p>
+        <div>
+          <a href="#catalogo-equipos" class="mk-btn-gold">Ver Catálogo de Equipos</a>
+          <a href="/catalogo" class="mk-btn-secondary">Ver Lista de Precios</a>
+        </div>
+      </div>
+
+      <div class="mk-hero-card">
+        <span class="mk-hero-ribbon">EQUIPO DESTACADO 2026</span>
+        <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=800&q=80" alt="Laptop ASUS ROG Strix Navidad Memory Kings" />
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:0.74rem; color:var(--xmas-gold); font-weight:700;">EDICIÓN ESPECIAL INGENIERÍA &amp; GAMING</div>
+            <div style="font-size:1rem; font-weight:700; color:#fff;">Laptop ASUS ROG Strix G16 • Core i9 + RTX 4070</div>
+          </div>
+          <button class="mk-add" data-sku="MK-34901" data-name="ASUS ROG Strix G16 Core i9" data-price="7499">🛒 S/ 7,499 • Comprar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARRUSEL DE ANUNCIOS PROMOCIONALES (2 BANNERS) -->
+  <section class="mk-ad-carousel" id="mk-ad-carousel" aria-label="Ofertas y promociones">
+    <div class="mk-ad-track">
+      <div class="mk-ad-slide s1 active">
+        <div>
+          <span class="mk-ad-tag">&#128293; OFERTA DE TEMPORADA</span>
+          <h2 class="mk-ad-title">Laptops Gamer y de Ingenier&iacute;a<br/>hasta -15% de descuento</h2>
+          <p class="mk-ad-sub">Aplica tu c&oacute;digo promocional de redes sociales al pagar.</p>
+          <a class="mk-ad-cta" href="#catalogo-equipos">Ver ofertas</a>
+        </div>
+        <div class="mk-ad-big">-15%</div>
+      </div>
+      <div class="mk-ad-slide s3">
+        <div>
+          <span class="mk-ad-tag">&#128666; DELIVERY EXPRESS</span>
+          <h2 class="mk-ad-title">Env&iacute;o en 24 horas en Lima<br/>y a todo el Per&uacute;</h2>
+          <p class="mk-ad-sub">Retiro gratis en Miraflores y Centro de Lima. Pago con Yape o Plin.</p>
+          <a class="mk-ad-cta" href="javascript:void(0)" onclick="mkOpenTracking()">Rastrear mi pedido</a>
+        </div>
+        <div class="mk-ad-big">24h</div>
+      </div>
+      <button type="button" class="mk-ad-arrow prev" aria-label="Anterior" onclick="mkAdGo(-1)">&#10094;</button>
+      <button type="button" class="mk-ad-arrow next" aria-label="Siguiente" onclick="mkAdGo(1)">&#10095;</button>
+      <div class="mk-ad-dots" id="mk-ad-dots">
+        <button type="button" class="mk-ad-dot active" onclick="mkAdShow(0)"></button>
+        <button type="button" class="mk-ad-dot" onclick="mkAdShow(1)"></button>
+      </div>
+    </div>
+  </section>
+
+<div class="mk-xmas-strip">
+    <div class="mk-xmas-strip-inner">
+      <div><strong>Garantía Oficial en el Perú:</strong> Tiendas en CompuPalace Miraflores y CyberPlaza</div>
+      <div><strong>Delivery Express Nacional:</strong> Despachos en 24h en Lima y envíos a provincias</div>
+      <div><strong>Asesor Comercial en Vivo:</strong> Consulta precios y regalos en el chat inferior derecho</div>
+    </div>
+  </div>
+{% endif %}
+
+<!-- CONTENIDO PRINCIPAL -->
+<div class="main-content__container">
+  {{ page.highlighted }}
+  {{ page.breadcrumb }}
+
+  {% if is_front %}
+    <div id="catalogo-equipos" class="mk-bar">
+      <div>
+        <h2 style="margin:0; font-family:'Inter',sans-serif; font-size:1.7rem; color:var(--xmas-gold);">Catálogo de Equipos y Hardware</h2>
+      </div>
+      <div class="mk-filters" id="mk-cat-filters">
+        <button class="mk-filter-btn active" data-cat-btn="all" onclick="mkSetCat('all', this)">Todos los Equipos (16)</button>
+        <button class="mk-filter-btn" data-cat-btn="laptop" onclick="mkSetCat('laptop', this)">Laptops (4)</button>
+        <button class="mk-filter-btn" data-cat-btn="workstation" onclick="mkSetCat('workstation', this)">PCs / Workstations (4)</button>
+        <button class="mk-filter-btn" data-cat-btn="server" onclick="mkSetCat('server', this)">Servidores (4)</button>
+        <button class="mk-filter-btn" data-cat-btn="monitor" onclick="mkSetCat('monitor', this)">Monitores (4)</button>
+      </div>
+    </div>
+
+    <div class="mk-grid">
+      <!-- ================= LAPTOPS (4) ================= -->
+      <!-- Laptop 1 -->
+      <div class="mk-card" data-cat="laptop" data-name="asus rog strix g16 core i9 rtx 4070">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">Garantía Oficial</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-34901">Stock: 12 und.</span>
+          <img src="https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=700&q=80" alt="ASUS ROG Strix G16" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-34901</span>
+            <h3 class="mk-card-title">Laptop ASUS ROG Strix G16 Core i9-14900HX / RTX 4070</h3>
+            <div class="mk-specs-list">
+              RAM: 32GB DDR5 | SSD: 1TB NVMe<br/>
+              Video: NVIDIA RTX 4070 8GB | Pantalla 16" QHD+ 240Hz
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 7,499.00</span>
+              <span class="mk-usd">$ 1,999.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-34901" data-name="ASUS ROG Strix G16 Core i9" data-price="7499">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laptop 2 -->
+      <div class="mk-card" data-cat="laptop" data-name="lenovo thinkpad p16v core ultra 9 64gb">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">Uso Ingeniería</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-88210">Stock: 8 und.</span>
+          <img src="https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=700&q=80" alt="Lenovo ThinkPad P16v" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-88210</span>
+            <h3 class="mk-card-title">Lenovo ThinkPad P16v Gen 2 Core Ultra 9 / 64GB RAM</h3>
+            <div class="mk-specs-list">
+              RAM: 64GB DDR5 | SSD: 2TB NVMe<br/>
+              Video: NVIDIA RTX 2000 Ada 8GB | Win 11 Pro
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 6,850.00</span>
+              <span class="mk-usd">$ 1,825.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-88210" data-name="Lenovo ThinkPad P16v 64GB" data-price="6850">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laptop 3 -->
+      <div class="mk-card" data-cat="laptop" data-name="laptop lenovo loq 15 core i7 rtx 4060">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">Más Vendido</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-19044">Stock: 20 und.</span>
+          <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=700&q=80" alt="Lenovo LOQ 15" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-19044</span>
+            <h3 class="mk-card-title">Laptop Lenovo LOQ 15 Core i7-13650HX / RTX 4060</h3>
+            <div class="mk-specs-list">
+              RAM: 16GB DDR5 | SSD: 512GB NVMe<br/>
+              Video: RTX 4060 8GB | Pantalla 15.6" FHD 144Hz
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 4,290.00</span>
+              <span class="mk-usd">$ 1,144.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-19044" data-name="Laptop Lenovo LOQ 15 RTX 4060" data-price="4290">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Laptop 4 -->
+      <div class="mk-card" data-cat="laptop" data-name="laptop msi katana 17 b13v core i7 rtx 4070">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">Gaming &amp; CAD</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-22410">Stock: 10 und.</span>
+          <img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=700&q=80" alt="MSI Katana 17" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-22410</span>
+            <h3 class="mk-card-title">Laptop MSI Katana 17 B13V Core i7-13700H / RTX 4070</h3>
+            <div class="mk-specs-list">
+              RAM: 32GB DDR5 | SSD: 1TB NVMe Gen4<br/>
+              Video: NVIDIA RTX 4070 8GB | Pantalla 17.3" FHD 144Hz
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 5,990.00</span>
+              <span class="mk-usd">$ 1,597.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-22410" data-name="Laptop MSI Katana 17 RTX 4070" data-price="5990">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PCs / WORKSTATIONS (4) ================= -->
+      <!-- Workstation 1 -->
+      <div class="mk-card" data-cat="workstation" data-name="pc workstation ryzen 9 9950x rtx 4080 super">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">Alto Rendimiento</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-99012">Stock: 5 und.</span>
+          <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=700&q=80" alt="PC Workstation Ryzen 9" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-99012</span>
+            <h3 class="mk-card-title">PC Workstation AMD Ryzen 9 9950X + RTX 4080 Super</h3>
+            <div class="mk-specs-list">
+              RAM: 64GB DDR5 6000MHz | Placa X670E<br/>
+              Video: RTX 4080 Super 16GB | Fuente 1000W Gold
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 10,890.00</span>
+              <span class="mk-usd">$ 2,904.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-99012" data-name="Workstation Ryzen 9 + RTX 4080S" data-price="10890">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workstation 2 -->
+      <div class="mk-card" data-cat="workstation" data-name="pc gamer diseno intel core i7 14700k rtx 4070 super">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">Arquitectura &amp; 3D</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-99105">Stock: 9 und.</span>
+          <img src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=700&q=80" alt="PC Core i7 14700K" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-99105</span>
+            <h3 class="mk-card-title">PC Workstation Intel Core i7-14700K + RTX 4070 Super</h3>
+            <div class="mk-specs-list">
+              RAM: 32GB DDR5 6000MHz | SSD: 2TB NVMe<br/>
+              Video: RTX 4070 Super 12GB | Refrigeración Líquida 360mm
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 7,690.00</span>
+              <span class="mk-usd">$ 2,050.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-99105" data-name="PC Core i7-14700K + RTX 4070S" data-price="7690">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workstation 3 -->
+      <div class="mk-card" data-cat="workstation" data-name="workstation ia intel core i9 14900k rtx 4090 24gb">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">Inteligencia Artificial</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-99240">Stock: 3 und.</span>
+          <img src="https://images.unsplash.com/photo-1624705002806-5d72df19c3ad?auto=format&fit=crop&w=700&q=80" alt="Workstation RTX 4090" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-99240</span>
+            <h3 class="mk-card-title">Workstation IA Intel Core i9-14900K + RTX 4090 24GB</h3>
+            <div class="mk-specs-list">
+              RAM: 128GB DDR5 | SSD: 4TB NVMe PCIe 4.0<br/>
+              Video: NVIDIA RTX 4090 24GB | Fuente 1200W Platinum
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 15,990.00</span>
+              <span class="mk-usd">$ 4,264.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-99240" data-name="Workstation Core i9 + RTX 4090" data-price="15990">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workstation 4 -->
+      <div class="mk-card" data-cat="workstation" data-name="pc gamer amd ryzen 7 7800x3d rtx 4070 ti super">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">Gaming 3D</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-99318">Stock: 7 und.</span>
+          <img src="https://images.unsplash.com/photo-1600861194942-f883de0dfe96?auto=format&fit=crop&w=700&q=80" alt="PC Ryzen 7 7800X3D" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-99318</span>
+            <h3 class="mk-card-title">PC Gamer AMD Ryzen 7 7800X3D + RTX 4070 Ti Super</h3>
+            <div class="mk-specs-list">
+              RAM: 32GB DDR5 6000MHz | SSD: 1TB NVMe<br/>
+              Video: RTX 4070 Ti Super 16GB | Case ARGB Templado
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 8,250.00</span>
+              <span class="mk-usd">$ 2,200.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-99318" data-name="PC Ryzen 7 7800X3D + RTX 4070TiS" data-price="8250">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= SERVIDORES (4) ================= -->
+      <!-- Servidor 1 -->
+      <div class="mk-card" data-cat="server" data-name="servidor dell poweredge t550 xeon 128gb">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">Corporativo</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-55019">Stock: 4 und.</span>
+          <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=700&q=80" alt="Servidor Dell PowerEdge" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-55019</span>
+            <h3 class="mk-card-title">Servidor Dell PowerEdge T550 Dual Intel Xeon Silver</h3>
+            <div class="mk-specs-list">
+              RAM: 128GB ECC | Discos: 4x 1.92TB SSD RAID<br/>
+              2x Xeon Silver 4310 | Fuente Redundante 1100W
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 14,500.00</span>
+              <span class="mk-usd">$ 3,866.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-55019" data-name="Servidor Dell PowerEdge T550" data-price="14500">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Servidor 2 -->
+      <div class="mk-card" data-cat="server" data-name="servidor rack hpe proliant dl380 gen11 xeon gold">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">Data Center 2U</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-55102">Stock: 3 und.</span>
+          <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=700&q=80" alt="Servidor HPE ProLiant DL380" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-55102</span>
+            <h3 class="mk-card-title">Servidor Rack HPE ProLiant DL380 Gen11 Xeon Gold</h3>
+            <div class="mk-specs-list">
+              RAM: 128GB DDR5 ECC | Discos: 4x 2.4TB SAS 10K<br/>
+              Intel Xeon Gold 5416S 16-Core | Chasis Rack 2U
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 18,900.00</span>
+              <span class="mk-usd">$ 5,040.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-55102" data-name="Servidor HPE ProLiant DL380 Gen11" data-price="18900">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Servidor 3 -->
+      <div class="mk-card" data-cat="server" data-name="servidor torre lenovo thinksystem st250 v2 xeon">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">PYMES / ERP</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-55215">Stock: 8 und.</span>
+          <img src="https://images.unsplash.com/photo-1597852074816-d933c7d2b988?auto=format&fit=crop&w=700&q=80" alt="Servidor Lenovo ThinkSystem" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-55215</span>
+            <h3 class="mk-card-title">Servidor Torre Lenovo ThinkSystem ST250 V2 Xeon</h3>
+            <div class="mk-specs-list">
+              RAM: 64GB ECC | Discos: 2x 1TB SSD Enterprise RAID 1<br/>
+              Intel Xeon E-2356G 6-Core | Facturación y Base de Datos
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 6,490.00</span>
+              <span class="mk-usd">$ 1,730.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-55215" data-name="Servidor Lenovo ThinkSystem ST250" data-price="6490">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Servidor 4 -->
+      <div class="mk-card" data-cat="server" data-name="storage nas empresarial synology diskstation ds1821 32tb">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">Backup Empresarial</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-55340">Stock: 6 und.</span>
+          <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=700&q=80" alt="NAS Synology 32TB" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-55340</span>
+            <h3 class="mk-card-title">Servidor NAS Synology DiskStation DS1821+ (32TB RAID)</h3>
+            <div class="mk-specs-list">
+              CPU: AMD Ryzen Quad-Core | RAM: 32GB ECC DDR4<br/>
+              Incluye 4x 8TB Seagate IronWolf Pro (8 Bahías Totales)
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 9,200.00</span>
+              <span class="mk-usd">$ 2,453.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-55340" data-name="Servidor NAS Synology DS1821+ 32TB" data-price="9200">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= MONITORES (4) ================= -->
+      <!-- Monitor 1 -->
+      <div class="mk-card" data-cat="monitor" data-name="monitor curvo lg ultragear 34 wqhd 160hz">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">UltraWide</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-34011">Stock: 15 und.</span>
+          <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=80" alt="Monitor LG 34" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-34011</span>
+            <h3 class="mk-card-title">Monitor Curvo LG UltraGear 34" WQHD 160Hz USB-C</h3>
+            <div class="mk-specs-list">
+              Resolución: 3440 x 1440 (21:9 UltraWide)<br/>
+              Puertos: USB-C 90W, HDMI 2.1, DisplayPort
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 1,899.00</span>
+              <span class="mk-usd">$ 506.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-34011" data-name="Monitor Curvo LG 34 WQHD" data-price="1899">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monitor 2 -->
+      <div class="mk-card" data-cat="monitor" data-name="monitor gamer asus tuf gaming 27 qhd 180hz ips">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">Gaming 2K</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-34120">Stock: 18 und.</span>
+          <img src="https://images.unsplash.com/photo-1551645120-d70bfe84c826?auto=format&fit=crop&w=700&q=80" alt="Monitor ASUS TUF 27" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-34120</span>
+            <h3 class="mk-card-title">Monitor Gamer ASUS TUF Gaming 27" QHD 180Hz IPS</h3>
+            <div class="mk-specs-list">
+              Resolución: 2560 x 1440 (2K QHD) | Panel Fast IPS 1ms<br/>
+              G-SYNC Compatible, DisplayHDR 400, Base Ergonómica
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 1,199.00</span>
+              <span class="mk-usd">$ 320.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-34120" data-name="Monitor ASUS TUF 27 QHD 180Hz" data-price="1199">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monitor 3 -->
+      <div class="mk-card" data-cat="monitor" data-name="monitor profesional dell ultrasharp 32 4k usb c">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">Diseño &amp; 4K</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-34250">Stock: 9 und.</span>
+          <img src="https://images.unsplash.com/photo-1585792180666-f7347c490ee2?auto=format&fit=crop&w=700&q=80" alt="Monitor Dell UltraSharp 32 4K" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-34250</span>
+            <h3 class="mk-card-title">Monitor Profesional Dell UltraSharp 32" 4K USB-C Hub</h3>
+            <div class="mk-specs-list">
+              Resolución: 3840 x 2160 (4K UHD) | IPS Black 99% DCI-P3<br/>
+              Hub RJ45 Ethernet + USB-C Power Delivery 90W
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 2,890.00</span>
+              <span class="mk-usd">$ 770.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-34250" data-name="Monitor Dell UltraSharp 32 4K" data-price="2890">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monitor 4 -->
+      <div class="mk-card" data-cat="monitor" data-name="monitor super ultrawide samsung odyssey g9 49 240hz">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">Super UltraWide 49"</span>
+          <span class="mk-stock-tag" data-stock-sku="MK-34380">Stock: 5 und.</span>
+          <img src="https://images.unsplash.com/photo-1547119957-637f8679db1e?auto=format&fit=crop&w=700&q=80" alt="Monitor Samsung Odyssey G9 49" />
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: MK-34380</span>
+            <h3 class="mk-card-title">Monitor Curvo Samsung Odyssey G9 49" Dual QHD 240Hz</h3>
+            <div class="mk-specs-list">
+              Resolución: 5120 x 1440 (32:9 Curvo 1000R)<br/>
+              240Hz 1ms GTG | Equivalente a 2 monitores QHD de 27"
+            </div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">S/ 4,590.00</span>
+              <span class="mk-usd">$ 1,224.00 USD</span>
+            </div>
+            <button class="mk-add" data-sku="MK-34380" data-name="Monitor Samsung Odyssey G9 49" data-price="4590">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+
+  <!-- CONTENIDO ADMINISTRABLE DE DRUPAL -->
+  <div class="mk-drupal-box">
+    <main role="main">
+      {{ page.content_above }}
+      {{ page.content }}
+    </main>
+    {{ page.content_below }}
+  </div>
+</div>
+
+<!-- CARRITO FUNCIONAL CON CHECKOUT PERUANO (SUNAT/RENIEC) Y COMPROBANTE -->
+<aside class="mk-drawer" id="mk-drawer">
+  <div>
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--xmas-border); padding-bottom:10px; margin-bottom:12px;">
+      <strong style="color:var(--xmas-gold); font-size:1.02rem;">🛒 Carrito de Compras Memory Kings</strong>
+      <button type="button" onclick="mkToggleCart()" style="background:none; border:none; color:#cbd5e1; cursor:pointer; font-size:1.1rem;">✕</button>
+    </div>
+
+    <div id="mk-items" style="font-size:0.84rem; color:#e2e8f0; margin-bottom:12px; max-height:200px; overflow-y:auto;"></div>
+  </div>
+
+  <div id="mk-cart-footer">
+    <!-- Cupón Promocional -->
+    <div id="mk-coupon-box" style="background:#151e32; border:1px dashed var(--xmas-border); border-radius:10px; padding:8px 10px; margin-bottom:10px;">
+      <div style="display:flex; gap:6px; align-items:center;">
+        <input type="text" id="mk-coupon-input" placeholder="Ingresa tu código promocional" style="flex:1; background:#090d16; border:1px solid var(--xmas-border); color:#fff; padding:6px 9px; border-radius:6px; font-size:0.78rem; text-transform:uppercase;" />
+        <button type="button" onclick="mkApplyCoupon()" style="background:var(--xmas-gold); color:#071611; border:none; border-radius:6px; padding:6px 11px; font-size:0.76rem; font-weight:800; cursor:pointer;">Aplicar</button>
+      </div>
+      <div id="mk-coupon-msg" style="font-size:0.73rem; color:#94a3b8; margin-top:4px;"></div>
+    </div>
+
+    <div id="mk-totals-box" style="border-top:1px solid var(--xmas-border); padding-top:10px; margin-bottom:10px;">
+      <div id="mk-discount-row" style="display:none; justify-content:space-between; font-size:0.82rem; color:#34d399; font-weight:700; margin-bottom:4px;">
+        <span>Descuento Cupón:</span>
+        <span id="mk-discount-val">- S/ 0.00</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:#cbd5e1; margin-bottom:4px;">
+        <span>Op. Gravada (sin IGV):</span>
+        <span id="mk-subtotal">S/ 0.00</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:0.82rem; color:#cbd5e1; margin-bottom:6px;">
+        <span>I.G.V. SUNAT (18%):</span>
+        <span id="mk-igv">S/ 0.00</span>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.08rem;">
+        <span>Total a Pagar:</span>
+        <span id="mk-total" style="color:var(--xmas-gold);">S/ 0.00</span>
+      </div>
+    </div>
+
+    <!-- Formulario de Facturación con Normas de Perú (RENIEC / SUNAT) -->
+    <div id="mk-checkout-form" style="display:none; background:#151e32; padding:12px; border-radius:10px; border:1px solid var(--xmas-border); margin-bottom:10px;">
+      <div style="font-weight:800; color:var(--xmas-gold); font-size:0.86rem; margin-bottom:8px;">🇵🇪 Facturación Electrónica SUNAT y Entrega:</div>
+
+      <label style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:3px;">1. Tipo de Comprobante Electrónico:</label>
+      <select id="chk-doctype" class="mk-checkout-input" onchange="mkOnDocTypeChange()">
+        <option value="DNI">Boleta de Venta Electrónica (DNI)</option>
+        <option value="RUC">Factura Electrónica SUNAT (RUC)</option>
+      </select>
+
+      <label id="lbl-chk-doc" style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:3px;">N° de DNI:</label>
+      <input type="text" id="chk-doc" class="mk-checkout-input" maxlength="8" inputmode="numeric" placeholder="Ej: 72849103" oninput="mkFilterNumericInput(this)" />
+
+      <label id="lbl-chk-name" style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:3px;">Nombres y Apellidos Completos:</label>
+      <input type="text" id="chk-name" class="mk-checkout-input" maxlength="80" placeholder="Ej: Juan Carlos Pérez Gómez" oninput="mkFilterNameInput(this)" />
+
+      <label style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:3px;">Celular:</label>
+      <input type="text" id="chk-phone" class="mk-checkout-input" maxlength="9" inputmode="numeric" placeholder="Ej: 987654321" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 9)" />
+
+      <label style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:3px;">Modalidad de Entrega:</label>
+      <select id="chk-delivery-type" class="mk-checkout-input" onchange="mkOnDeliveryChange()">
+        <option value="Recojo en Tienda">Recojo en Tienda (Gratis — Entrega Inmediata)</option>
+        <option value="Envío a Domicilio">Delivery Express Lima / Agencia Provincias</option>
+      </select>
+
+      <div id="chk-store-wrap">
+        <select id="chk-store-select" class="mk-checkout-input">
+          <option value="Sede Miraflores — C.C. CompuPalace (Av. Petit Thouars 5356)">📍 Sede Miraflores — C.C. CompuPalace (Av. Petit Thouars 5356)</option>
+          <option value="Sede Centro de Lima — C.C. CyberPlaza (Av. Garcilaso 1348)">📍 Sede Centro de Lima — C.C. CyberPlaza (Av. Garcilaso 1348)</option>
+        </select>
+      </div>
+      <div id="chk-address-wrap" style="display:none;">
+        <input type="text" id="chk-address" class="mk-checkout-input" maxlength="120" placeholder="Dirección exacta, N°/Dpto, Distrito y Provincia" />
+      </div>
+
+      <label style="font-size:0.75rem; color:#cbd5e1; display:block; margin-bottom:3px;">Pasarela de Pago:</label>
+      <select id="chk-pay" class="mk-checkout-input" onchange="mkOnPayMethodChange()">
+        <option value="Yape / Plin Instantáneo">📱 Yape / Plin Instantáneo (Código QR)</option>
+        <option value="Tarjeta Visa / Mastercard">💳 Tarjeta Visa / Mastercard (Directo o Cuotas)</option>
+        <option value="Transferencia BCP / Interbank">🏦 Transferencia Bancaria BCP / Interbank</option>
+      </select>
+
+      <!-- Pasarela Interactiva Yape / Plin -->
+      <div id="pay-box-yape" style="background:#090d16; border:1px solid #a855f7; border-radius:8px; padding:10px; margin-bottom:8px;">
+        <div style="display:flex; gap:10px; align-items:center; margin-bottom:8px;">
+          <img id="mk-yape-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=95x95&data=YAPE-MEMORY-KINGS-PERU-20506789123" alt="QR Yape Memory Kings" style="width:78px; height:78px; border-radius:6px; border:2px solid #fff; background:#fff;" />
+          <div style="font-size:0.75rem; line-height:1.4;">
+            <strong style="color:#e879f9;">📱 Escanea con Yape o Plin</strong><br/>
+            Titular: <strong>Memory Kings Perú S.A.C.</strong><br/>
+            Número oficial: <strong>998 425 990</strong>
+          </div>
+        </div>
+        <input type="text" id="chk-yape-code" class="mk-checkout-input" maxlength="6" inputmode="numeric" placeholder="Código de Aprobación Yape / Plin" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6)" style="margin-bottom:0;" />
+      </div>
+
+      <!-- Pasarela Interactiva Tarjeta Visa / Mastercard -->
+      <div id="pay-box-card" style="display:none; background:#090d16; border:1px solid #38bdf8; border-radius:8px; padding:10px; margin-bottom:8px;">
+        <div style="font-size:0.75rem; color:#7dd3fc; font-weight:700; margin-bottom:6px;">💳 Pago Seguro SSL Visa / Mastercard</div>
+        <input type="text" id="chk-card-num" class="mk-checkout-input" maxlength="16" inputmode="numeric" placeholder="Número de Tarjeta" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 16)" />
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="chk-card-exp" class="mk-checkout-input" maxlength="5" placeholder="MM/AA (Ej: 08/28)" oninput="mkFormatCardExp(this)" style="flex:1;" />
+          <input type="text" id="chk-card-cvv" class="mk-checkout-input" maxlength="3" inputmode="numeric" placeholder="CVV" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 3)" style="width:95px;" />
+        </div>
+        <select id="chk-card-cuotas" class="mk-checkout-input" style="margin-bottom:0;">
+          <option value="Pago Directo (Sin cuotas)">Pago Directo (Sin intereses)</option>
+          <option value="3 Cuotas sin intereses">3 Cuotas sin intereses (BCP / BBVA / Interbank)</option>
+          <option value="6 Cuotas sin intereses">6 Cuotas sin intereses</option>
+          <option value="12 Cuotas">12 Cuotas mensuales</option>
+        </select>
+      </div>
+
+      <!-- Pasarela Interactiva Transferencia Bancaria -->
+      <div id="pay-box-bank" style="display:none; background:#090d16; border:1px solid #f5c451; border-radius:8px; padding:10px; margin-bottom:8px; font-size:0.74rem;">
+        <div style="color:var(--xmas-gold); font-weight:700; margin-bottom:4px;">🏦 Cuentas Corrientes Memory Kings Perú S.A.C.</div>
+        <div>• <strong>BCP Soles:</strong> 193-2489102-0-45 | <strong>CCI:</strong> 00219300248910204512</div>
+        <div style="margin-bottom:6px;">• <strong>Interbank Soles:</strong> 200-3004819201</div>
+        <input type="text" id="chk-bank-op" class="mk-checkout-input" maxlength="8" inputmode="numeric" placeholder="N° Operación Bancaria" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 8)" style="margin-bottom:0;" />
+      </div>
+
+      <div id="chk-error-msg" style="display:none; background:rgba(239,68,68,0.18); border:1px solid #ef4444; color:#fecaca; padding:8px 10px; border-radius:8px; font-size:0.77rem; font-weight:600; margin-bottom:8px;"></div>
+
+      <button type="button" onclick="mkConfirmOrder()" class="mk-btn-gold" style="width:100%; text-align:center; padding:10px; font-size:0.86rem; margin-bottom:6px;">✔ Confirmar Pedido y Emitir Comprobante SUNAT</button>
+      <button type="button" onclick="mkCancelCheckout()" style="width:100%; background:transparent; border:1px solid var(--xmas-border); color:#cbd5e1; border-radius:99px; padding:7px 12px; font-size:0.78rem; cursor:pointer;">← Volver al Carrito</button>
+    </div>
+
+    <div id="mk-order-receipt" style="display:none; background:#151e32; padding:14px; border-radius:10px; border:1px solid #10b981; margin-bottom:10px; font-size:0.82rem; line-height:1.5;"></div>
+
+    <div style="display:flex; gap:8px;" id="mk-cart-actions">
+      <button type="button" onclick="mkShowCheckout()" class="mk-btn-gold" style="flex:1; text-align:center; padding:10px; font-size:0.85rem; margin:0;">Proceder al Pago</button>
+      <button type="button" onclick="mkClearCart()" style="background:transparent; border:1px solid var(--xmas-border); color:#cbd5e1; border-radius:99px; padding:10px 14px; font-size:0.8rem; cursor:pointer;">Vaciar</button>
+    </div>
+  </div>
+</aside>
+
+<!-- MODAL 1: SEGUIMIENTO DE PEDIDO EN VIVO (TRACKING 4 ETAPAS) -->
+<div class="mk-modal-backdrop" id="mk-tracking-modal">
+  <div class="mk-modal-box" style="max-width:740px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--xmas-border); padding-bottom:12px; margin-bottom:16px;">
+      <h3 style="margin:0; color:var(--xmas-gold); font-family:'Inter',sans-serif; font-size:1.35rem;">🚚 Seguimiento de Pedido en Tiempo Real</h3>
+      <button type="button" onclick="mkCloseModal('mk-tracking-modal')" style="background:none; border:none; color:#cbd5e1; font-size:1.25rem; cursor:pointer;">✕</button>
+    </div>
+    <p style="font-size:0.86rem; color:#cbd5e1; margin-top:0;">Por privacidad de datos, ingresa tu <strong>N° de Orden</strong> (ej. <code>MK-2026-XXXX</code>), N° de <strong>Boleta/Factura SUNAT</strong> o tu <strong>DNI / RUC</strong>:</p>
+    <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+      <input type="text" id="mk-track-input" placeholder="Ingresa tu N° de Orden, DNI o RUC" style="flex:1; min-width:220px; background:#090d16; border:1px solid var(--xmas-gold); color:#fff; padding:10px 14px; border-radius:99px; font-size:0.88rem;" />
+      <button type="button" onclick="mkSearchTracking()" class="mk-btn-gold" style="margin:0; padding:10px 22px;">🔍 Consultar Estado</button>
+    </div>
+    <div id="mk-track-results"></div>
+  </div>
+</div>
+
+<!-- MODAL 2: PANEL ADMINISTRATIVO -->
+<style>
+  .mk-admin-tabs { display:flex; gap:8px; margin:0 0 16px 0; border-bottom:1px solid var(--xmas-border); padding-bottom:10px; flex-wrap:wrap; }
+  .mk-admin-tab { background:#151e32; color:#cbd5e1; border:1px solid var(--xmas-border); padding:9px 18px; border-radius:99px; font-size:0.84rem; font-weight:700; cursor:pointer; transition:all .2s; }
+  .mk-admin-tab.active { background:linear-gradient(135deg,#0284c7,#0ea5e9); color:#fff; border-color:#38bdf8; box-shadow:0 4px 14px rgba(2,132,199,.4); }
+  .mk-admin-form { background:#0b1222; border:1px solid var(--xmas-border); border-radius:14px; padding:16px; margin-bottom:16px; }
+  .mk-admin-form-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:10px; margin-bottom:10px; }
+  .mk-admin-field label { display:block; font-size:0.73rem; color:#94a3b8; font-weight:700; margin-bottom:4px; }
+  .mk-admin-field input, .mk-admin-field select, .mk-admin-field textarea {
+    width:100%; box-sizing:border-box; background:#090d16; border:1px solid #334155; color:#f8fafc;
+    border-radius:8px; padding:8px 10px; font-size:0.82rem; font-family:'Inter',sans-serif;
+  }
+  .mk-admin-field input:focus, .mk-admin-field select:focus, .mk-admin-field textarea:focus { outline:none; border-color:#38bdf8; }
+  .mk-admin-badge-on { background:rgba(16,185,129,.18); color:#34d399; border:1px solid #10b981; padding:3px 9px; border-radius:99px; font-size:0.72rem; font-weight:700; }
+  .mk-admin-badge-off { background:rgba(239,68,68,.18); color:#fca5a5; border:1px solid #ef4444; padding:3px 9px; border-radius:99px; font-size:0.72rem; font-weight:700; }
+</style>
+<div class="mk-modal-backdrop" id="mk-admin-modal">
+  <div class="mk-modal-box" style="max-width:1180px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--xmas-border); padding-bottom:12px; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h3 style="margin:0; color:var(--xmas-gold); font-family:'Inter',sans-serif; font-size:1.4rem;">⚙️ Panel Administrativo — Memory Kings Perú</h3>
+        <div style="font-size:0.78rem; color:#a7f3d0;">Gestión de pedidos, inventario, catálogo y promociones en tiempo real</div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <button type="button" onclick="mkExportOrdersCSV()" style="background:#10b981; color:#071611; border:none; padding:8px 14px; border-radius:99px; font-size:0.78rem; font-weight:800; cursor:pointer;">📥 Exportar Excel (.CSV)</button>
+        <button type="button" onclick="mkCloseModal('mk-admin-modal')" style="background:#1e293b; border:1px solid var(--xmas-border); color:#fff; width:34px; height:34px; border-radius:50%; font-size:1.1rem; cursor:pointer;">✕</button>
+      </div>
+    </div>
+
+    <div class="mk-admin-tabs">
+      <button type="button" class="mk-admin-tab active" data-adm-tab="orders" onclick="mkSwitchAdminTab('orders')">📦 Pedidos y Ventas SUNAT</button>
+      <button type="button" class="mk-admin-tab" data-adm-tab="products" onclick="mkSwitchAdminTab('products')">💻 Productos y Precios</button>
+      <button type="button" class="mk-admin-tab" data-adm-tab="coupons" onclick="mkSwitchAdminTab('coupons')">🎟️ Cupones y Descuentos</button>
+    </div>
+
+    <!-- TAB 1: PEDIDOS Y VENTAS -->
+    <div id="mk-admin-tab-orders">
+      <div class="mk-kpi-grid" id="mk-admin-kpis"></div>
+      <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
+        <button type="button" onclick="mkAdminResetStock()" style="background:#f5c451; color:#071611; border:none; padding:7px 14px; border-radius:99px; font-size:0.76rem; font-weight:800; cursor:pointer;">🔄 Restaurar Stock</button>
+        <button type="button" onclick="mkAdminClearOrders()" style="background:#ef4444; color:#fff; border:none; padding:7px 14px; border-radius:99px; font-size:0.76rem; font-weight:800; cursor:pointer;">🧹 Vaciar Todas las Órdenes</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.8rem;">
+          <thead>
+            <tr style="background:#1e293b; color:var(--xmas-gold); text-align:left;">
+              <th style="padding:10px;">N° Orden / Fecha</th>
+              <th style="padding:10px;">Comprobante SUNAT</th>
+              <th style="padding:10px;">Cliente / DNI o RUC</th>
+              <th style="padding:10px;">Entrega / Dirección</th>
+              <th style="padding:10px;">Pago / Ref.</th>
+              <th style="padding:10px;">Equipos</th>
+              <th style="padding:10px;">Total Pagado</th>
+              <th style="padding:10px;">Estado del Envío</th>
+              <th style="padding:10px;">Acción</th>
+            </tr>
+          </thead>
+          <tbody id="mk-admin-orders-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 2: PRODUCTOS Y PRECIOS -->
+    <div id="mk-admin-tab-products" style="display:none;">
+      <div class="mk-admin-form" id="mk-prod-form-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+          <strong id="mk-prod-form-title" style="color:#38bdf8; font-size:0.95rem;">➕ Agregar Nuevo Producto al Catálogo</strong>
+          <div style="display:flex; gap:8px;">
+            <button type="button" onclick="mkAdminResetProdForm()" style="background:transparent; border:1px solid #475569; color:#cbd5e1; border-radius:99px; padding:5px 12px; font-size:0.74rem; cursor:pointer;">✨ Limpiar Formulario</button>
+            <button type="button" onclick="mkAdminResetCatalog()" style="background:#334155; border:1px solid #64748b; color:#fde68a; border-radius:99px; padding:5px 12px; font-size:0.74rem; font-weight:700; cursor:pointer;">🔄 Restaurar 16 Equipos</button>
+          </div>
+        </div>
+        <input type="hidden" id="adm-prod-orig-sku" value="" />
+        <div class="mk-admin-form-grid">
+          <div class="mk-admin-field">
+            <label>Código SKU *</label>
+            <input type="text" id="adm-prod-sku" placeholder="Ej. MK-77001 (auto si vacío)" />
+          </div>
+          <div class="mk-admin-field">
+            <label>Categoría *</label>
+            <select id="adm-prod-cat">
+              <option value="laptop">Laptop</option>
+              <option value="workstation">PC / Workstation</option>
+              <option value="server">Servidor</option>
+              <option value="monitor">Monitor</option>
+              <option value="periferico">Accesorios / Periféricos (Mouse, Teclado, etc.)</option>
+              <option value="otros">Otros</option>
+            </select>
+          </div>
+          <div class="mk-admin-field">
+            <label>Precio Contado (S/ PEN) *</label>
+            <input type="number" id="adm-prod-price" step="0.01" min="1" placeholder="Ej. 3599" />
+          </div>
+          <div class="mk-admin-field">
+            <label>Stock Disponible (und.) *</label>
+            <input type="number" id="adm-prod-stock" step="1" min="0" placeholder="Ej. 15" />
+          </div>
+        </div>
+        <div class="mk-admin-form-grid">
+          <div class="mk-admin-field" style="grid-column:span 2;">
+            <label>Nombre / Título del Producto *</label>
+            <input type="text" id="adm-prod-title" placeholder="Ej. Laptop HP Victus 16 Core i7 / RTX 4060" />
+          </div>
+          <div class="mk-admin-field">
+            <label>Etiqueta Superior (Badge)</label>
+            <input type="text" id="adm-prod-badge" placeholder="Ej. Nuevo 2026" />
+          </div>
+          <div class="mk-admin-field">
+            <label>Etiqueta Oferta (Opcional)</label>
+            <input type="text" id="adm-prod-offer" placeholder="Ej. -20% (vacío = sin oferta)" />
+          </div>
+        </div>
+        <div class="mk-admin-form-grid">
+          <div class="mk-admin-field" style="grid-column:span 2;">
+            <label>URL de Imagen (Opcional — usa imagen HD automática si se deja vacío)</label>
+            <input type="text" id="adm-prod-img" placeholder="https://images.unsplash.com/..." />
+          </div>
+          <div class="mk-admin-field" style="grid-column:span 2;">
+            <label>Especificaciones (2 líneas breves)</label>
+            <input type="text" id="adm-prod-specs" placeholder="Ej. RAM: 16GB DDR5 | SSD: 1TB NVMe | Video: RTX 4060 8GB" />
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:6px;">
+          <button type="button" onclick="mkAdminSaveProduct()" style="background:linear-gradient(135deg,#0284c7,#0ea5e9); color:#fff; border:none; padding:9px 22px; border-radius:99px; font-size:0.83rem; font-weight:800; cursor:pointer;">💾 Guardar Producto</button>
+          <span id="adm-prod-msg" style="font-size:0.8rem; font-weight:700;"></span>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:10px; flex-wrap:wrap;">
+        <input type="text" id="adm-prod-filter" oninput="mkRenderAdminProductsTable()" placeholder="🔍 Filtrar productos por SKU, nombre o categoría..." style="flex:1; min-width:220px; background:#090d16; border:1px solid #334155; color:#fff; padding:8px 14px; border-radius:99px; font-size:0.82rem;" />
+        <span id="adm-prod-count" style="font-size:0.8rem; color:#38bdf8; font-weight:700;"></span>
+      </div>
+
+      <div style="overflow-x:auto; max-height:420px; overflow-y:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.8rem;">
+          <thead>
+            <tr style="background:#1e293b; color:var(--xmas-gold); text-align:left; position:sticky; top:0; z-index:2;">
+              <th style="padding:9px;">Foto</th>
+              <th style="padding:9px;">SKU / Categoría</th>
+              <th style="padding:9px;">Nombre y Oferta</th>
+              <th style="padding:9px;">Precio (S/)</th>
+              <th style="padding:9px;">Stock</th>
+              <th style="padding:9px;">Acciones (Editar / Eliminar)</th>
+            </tr>
+          </thead>
+          <tbody id="mk-admin-products-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB 3: CUPONES Y DESCUENTOS -->
+    <div id="mk-admin-tab-coupons" style="display:none;">
+      <div class="mk-admin-form" id="mk-coupon-form-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+          <strong id="mk-cpn-form-title" style="color:#38bdf8; font-size:0.95rem;">🎟️ Crear o Editar Cupón de Descuento</strong>
+          <div style="display:flex; gap:8px;">
+            <button type="button" onclick="mkCloseModal('mk-admin-modal'); document.getElementById('mk-ad-popup-back') && document.getElementById('mk-ad-popup-back').classList.add('open');" style="background:#0284c7; border:none; color:#fff; border-radius:99px; padding:5px 12px; font-size:0.74rem; font-weight:700; cursor:pointer;">👁️ Probar Pop-up</button>
+            <button type="button" onclick="mkAdminResetCouponForm()" style="background:transparent; border:1px solid #475569; color:#cbd5e1; border-radius:99px; padding:5px 12px; font-size:0.74rem; cursor:pointer;">✨ Limpiar</button>
+            <button type="button" onclick="mkAdminResetCoupons()" style="background:#334155; border:1px solid #64748b; color:#fde68a; border-radius:99px; padding:5px 12px; font-size:0.74rem; font-weight:700; cursor:pointer;">🔄 Restaurar Cupones</button>
+          </div>
+        </div>
+        <input type="hidden" id="adm-cpn-orig-code" value="" />
+        <div class="mk-admin-form-grid">
+          <div class="mk-admin-field">
+            <label>Código del Cupón *</label>
+            <input type="text" id="adm-cpn-code" placeholder="Ej. NAVIDAD10 o PROFE50" style="text-transform:uppercase;" />
+          </div>
+          <div class="mk-admin-field">
+            <label>Tipo de Descuento *</label>
+            <select id="adm-cpn-type">
+              <option value="percent">Porcentaje (%)</option>
+              <option value="fixed">Monto Fijo (S/ PEN)</option>
+            </select>
+          </div>
+          <div class="mk-admin-field">
+            <label>Valor (ej. 50 para 50% o 200 para S/ 200) *</label>
+            <input type="number" id="adm-cpn-val" step="0.01" min="1" placeholder="Ej. 50" />
+          </div>
+          <div class="mk-admin-field">
+            <label>Descripción / Etiqueta</label>
+            <input type="text" id="adm-cpn-label" placeholder="Ej. 50% Dcto. Especial Admin" />
+          </div>
+          <div class="mk-admin-field">
+            <label>Estado</label>
+            <select id="adm-cpn-active">
+              <option value="true">🟢 Activo</option>
+              <option value="false">🔴 Inactivo</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:6px;">
+          <button type="button" onclick="mkAdminSaveCoupon()" style="background:linear-gradient(135deg,#10b981,#059669); color:#fff; border:none; padding:9px 22px; border-radius:99px; font-size:0.83rem; font-weight:800; cursor:pointer;">💾 Guardar Cupón</button>
+          <span id="adm-cpn-msg" style="font-size:0.8rem; font-weight:700;"></span>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.82rem;">
+          <thead>
+            <tr style="background:#1e293b; color:var(--xmas-gold); text-align:left;">
+              <th style="padding:10px;">Código</th>
+              <th style="padding:10px;">Tipo</th>
+              <th style="padding:10px;">Descuento</th>
+              <th style="padding:10px;">Descripción</th>
+              <th style="padding:10px;">Estado</th>
+              <th style="padding:10px;">Acciones (Editar / Activar / Eliminar)</th>
+            </tr>
+          </thead>
+          <tbody id="mk-admin-coupons-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: COMPARADOR TÉCNICO LADO A LADO -->
+<div class="mk-modal-backdrop" id="mk-compare-modal">
+  <div class="mk-modal-box" style="max-width:980px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--xmas-border); padding-bottom:12px; margin-bottom:16px;">
+      <h3 style="margin:0; color:var(--xmas-gold); font-family:'Inter',sans-serif; font-size:1.35rem;">⚖️ Comparador Técnico de Equipos Lado a Lado</h3>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button type="button" onclick="mkClearCompare()" style="background:transparent; border:1px solid var(--xmas-border); color:#cbd5e1; border-radius:99px; padding:6px 12px; font-size:0.76rem; cursor:pointer;">Limpiar Comparador</button>
+        <button type="button" onclick="mkCloseModal('mk-compare-modal')" style="background:none; border:none; color:#cbd5e1; font-size:1.25rem; cursor:pointer;">✕</button>
+      </div>
+    </div>
+    <div id="mk-compare-body" style="overflow-x:auto;"></div>
+  </div>
+</div>
+
+<!-- MODAL 4: COMPROBANTE ELECTRÓNICO SUNAT (BOLETA / FACTURA CON QR IMPRIMIBLE) -->
+<div class="mk-modal-backdrop" id="mk-invoice-modal">
+  <div class="mk-modal-box" style="max-width:720px; background:#ffffff; color:#0f172a; border:3px solid #0f172a;">
+    <div id="mk-invoice-print-area"></div>
+    <div class="mk-no-print" style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px; border-top:1px solid #cbd5e1; padding-top:12px;">
+      <button type="button" onclick="window.print()" style="background:#0284c7; color:#fff; border:none; padding:10px 20px; border-radius:8px; font-weight:800; cursor:pointer;">🖨️ Imprimir / Guardar en PDF</button>
+      <button type="button" onclick="mkCloseModal('mk-invoice-modal')" style="background:#1e293b; color:#fff; border:none; padding:10px 18px; border-radius:8px; font-weight:700; cursor:pointer;">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- PIE DE PÁGINA -->
+<footer class="mk-footer">
+  <div class="mk-footer-grid">
+    <div>
+      <h4>Memory Kings Perú S.A.C.</h4>
+      <p style="line-height:1.6;">
+        RUC: 20506789123<br/>
+        Especialistas en equipos de cómputo, estaciones de trabajo y servidores corporativos con garantía oficial en el Perú.
+      </p>
+    </div>
+    <div>
+      <h4>Navegación y Servicios</h4>
+      <ul>
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/catalogo">Catálogo de Equipos (16)</a></li>
+        <li><a href="javascript:void(0)" onclick="mkOpenTracking()">🚚 Rastrear mi Pedido</a></li>
+        <li><a href="javascript:void(0)" onclick="mkOpenCompareModal()">⚖️ Comparador de Equipos</a></li>
+        <li><a href="javascript:void(0)" onclick="mkOpenAdminOrders()">📦 Panel Gerencial de Pedidos</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Nuestras Sedes en Lima</h4>
+      <ul>
+        <li>Av. Petit Thouars 5356 (C.C. CompuPalace), Miraflores</li>
+        <li>Av. Garcilaso de la Vega 1348 (C.C. CyberPlaza), Lima</li>
+        <li>Horario de Atención: Lun a Sáb de 10:00 am a 8:00 pm</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Atención al Cliente</h4>
+      <p style="line-height:1.6;">
+        Teléfono: (01) 425-9900<br/>
+        Correo: ventas@memorykings.pe<br/>
+        Asesor comercial en línea disponible las 24 horas.
+      </p>
+      {{ page.footer_bottom }}
+    </div>
+  </div>
+</footer>
+
+<script>
+  const MK_CART_KEY = 'mk_xmas_cart';
+  const MK_SOLD_KEY = 'mk_xmas_sold';
+  const MK_CMP_KEY = 'mk_xmas_cmp';
+  const MK_TC = 3.75; // Tipo de cambio referencial SUNAT
+  let mkCurrency = 'PEN'; // 'PEN' o 'USD'
+  let mkActiveCoupon = null; // { code, rate, fixed }
+  let activeCat = 'all';
+
+  const MK_PRODUCTS_DB = {
+    'MK-34901': { sku:'MK-34901', name:'ASUS ROG Strix G16 Core i9', cat:'Laptop Gaming / IA', cpu:'Intel Core i9-14900HX (24 núcleos)', ram:'32GB DDR5 5600MHz', storage:'1TB SSD NVMe Gen4', gpu:'NVIDIA RTX 4070 8GB GDDR6', screen:'16" QHD+ 240Hz ROG Nebula', price:7499, stock:12 },
+    'MK-88210': { sku:'MK-88210', name:'Lenovo ThinkPad P16v 64GB', cat:'Workstation Móvil', cpu:'Intel Core Ultra 9 185H vPro', ram:'64GB DDR5 ECC-ready', storage:'2TB SSD NVMe PCIe 4.0', gpu:'NVIDIA RTX 2000 Ada 8GB ISV', screen:'16" WUXGA IPS 100% sRGB', price:6850, stock:8 },
+    'MK-19044': { sku:'MK-19044', name:'Laptop Lenovo LOQ 15 RTX 4060', cat:'Laptop Ingeniería', cpu:'Intel Core i7-13650HX (14 núcleos)', ram:'16GB DDR5', storage:'512GB SSD NVMe', gpu:'NVIDIA RTX 4060 8GB', screen:'15.6" FHD IPS 144Hz G-SYNC', price:4290, stock:20 },
+    'MK-22410': { sku:'MK-22410', name:'Laptop MSI Katana 17 RTX 4070', cat:'Laptop Gaming 17"', cpu:'Intel Core i7-13700H', ram:'32GB DDR5', storage:'1TB SSD NVMe Gen4', gpu:'NVIDIA RTX 4070 8GB', screen:'17.3" FHD 144Hz IPS-Level', price:5990, stock:10 },
+    'MK-99012': { sku:'MK-99012', name:'Workstation Ryzen 9 + RTX 4080S', cat:'PC Workstation', cpu:'AMD Ryzen 9 9950X (16 núcleos)', ram:'64GB DDR5 6000MHz', storage:'2TB SSD NVMe + Placa X670E', gpu:'NVIDIA RTX 4080 Super 16GB', screen:'Chasis E-ATX + Fuente 1000W Gold', price:10890, stock:5 },
+    'MK-99105': { sku:'MK-99105', name:'PC Core i7-14700K + RTX 4070S', cat:'PC Arquitectura', cpu:'Intel Core i7-14700K (20 núcleos)', ram:'32GB DDR5 6000MHz', storage:'2TB SSD NVMe Gen4', gpu:'NVIDIA RTX 4070 Super 12GB', screen:'Liquid Cooler 360mm ARGB', price:7690, stock:9 },
+    'MK-99240': { sku:'MK-99240', name:'Workstation Core i9 + RTX 4090', cat:'Workstation IA', cpu:'Intel Core i9-14900K (24 núcleos)', ram:'128GB DDR5', storage:'4TB SSD NVMe PCIe 4.0', gpu:'NVIDIA RTX 4090 24GB GDDR6X', screen:'Fuente 1200W Platinum ATX 3.0', price:15990, stock:3 },
+    'MK-99318': { sku:'MK-99318', name:'PC Ryzen 7 7800X3D + RTX 4070TiS', cat:'PC Gaming 3D', cpu:'AMD Ryzen 7 7800X3D 3D V-Cache', ram:'32GB DDR5 6000MHz', storage:'1TB SSD NVMe Gen4', gpu:'NVIDIA RTX 4070 Ti Super 16GB', screen:'Case Cristal Templado ARGB', price:8250, stock:7 },
+    'MK-55019': { sku:'MK-55019', name:'Servidor Dell PowerEdge T550', cat:'Servidor Corporativo', cpu:'2x Intel Xeon Silver 4310 (24C/48T)', ram:'128GB DDR4 ECC Registered', storage:'4x 1.92TB SSD Enterprise RAID', gpu:'PERC H755 + iDRAC9 Enterprise', screen:'Torre 5U + Fuente Redundante 1100W', price:14500, stock:4 },
+    'MK-55102': { sku:'MK-55102', name:'Servidor HPE ProLiant DL380 Gen11', cat:'Servidor Rack 2U', cpu:'Intel Xeon Gold 5416S (16 núcleos)', ram:'128GB DDR5 SmartMemory ECC', storage:'4x 2.4TB SAS 10K Enterprise', gpu:'HPE iLO 6 + MR416i-p RAID', screen:'Chasis Rack 2U Doble Fuente 800W', price:18900, stock:3 },
+    'MK-55215': { sku:'MK-55215', name:'Servidor Lenovo ThinkSystem ST250', cat:'Servidor PYME / ERP', cpu:'Intel Xeon E-2356G (6C / 3.2GHz)', ram:'64GB TruDDR4 ECC', storage:'2x 1TB SSD Enterprise RAID 1', gpu:'XClarity Controller Enterprise', screen:'Torre Silenciosa para Oficina', price:6490, stock:8 },
+    'MK-55340': { sku:'MK-55340', name:'Servidor NAS Synology DS1821+ 32TB', cat:'Storage NAS RAID', cpu:'AMD Ryzen V1500B Quad-Core', ram:'32GB DDR4 ECC', storage:'32TB (4x 8TB Seagate IronWolf Pro)', gpu:'4x Gigabit LAN + 2x M.2 NVMe Cache', screen:'Gabinete 8 Bahías Hot-Swap', price:9200, stock:6 },
+    'MK-34011': { sku:'MK-34011', name:'Monitor Curvo LG 34 WQHD', cat:'Monitor UltraWide', cpu:'Panel Curvo 34" (21:9)', ram:'160Hz Refresh Rate', storage:'USB-C 90W + HDMI 2.1 + DP', gpu:'AMD FreeSync Premium + HDR10', screen:'3440 x 1440 WQHD', price:1899, stock:15 },
+    'MK-34120': { sku:'MK-34120', name:'Monitor ASUS TUF 27 QHD 180Hz', cat:'Monitor Gaming 2K', cpu:'Panel Fast IPS 27" (16:9)', ram:'180Hz + 1ms GTG', storage:'2x HDMI 2.0 + DisplayPort 1.4', gpu:'NVIDIA G-SYNC Compatible', screen:'2560 x 1440 QHD', price:1199, stock:18 },
+    'MK-34250': { sku:'MK-34250', name:'Monitor Dell UltraSharp 32 4K', cat:'Monitor Profesional', cpu:'Panel IPS Black 31.5" 4K', ram:'99% DCI-P3 Calibrado de Fábrica', storage:'Hub RJ45 + USB-C 90W + KVM', gpu:'VESA DisplayHDR 400', screen:'3840 x 2160 UHD 4K', price:2890, stock:9 },
+    'MK-34380': { sku:'MK-34380', name:'Monitor Samsung Odyssey G9 49', cat:'Monitor Super UltraWide', cpu:'Panel Curvo 1000R de 49" (32:9)', ram:'240Hz + 1ms GTG', storage:'DisplayPort 1.4 + 2x HDMI + USB Hub', gpu:'G-SYNC + DisplayHDR 1000', screen:'5120 x 1440 Dual QHD', price:4590, stock:5 }
+  };
+
+  let mkServerStock = {};
+  let mkServerOrders = [];
+  let mkServerProducts = [];
+  let mkServerCoupons = [
+    { code:'NAVIDAD10', type:'percent', value:10, label:'10% Dcto. Navideño', active:true },
+    { code:'UNI2026', type:'percent', value:15, label:'15% Dcto. Universitario', active:true },
+    { code:'MKVIP', type:'fixed', value:200, label:'S/ 200.00 Bono VIP', active:true }
+  ];
+  Object.keys(MK_PRODUCTS_DB).forEach(k => { mkServerStock[k] = MK_PRODUCTS_DB[k].stock; });
+
+  function mkEscapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function mkApplyServerState(data) {
+    if (!data || !data.ok) return;
+    if (data.stock) mkServerStock = data.stock;
+    if (Array.isArray(data.orders)) mkServerOrders = data.orders;
+    if (Array.isArray(data.products) && data.products.length > 0) {
+      mkServerProducts = data.products;
+      // Sincronizar MK_PRODUCTS_DB para Buscador, Comparador y Carrito
+      Object.keys(MK_PRODUCTS_DB).forEach(k => delete MK_PRODUCTS_DB[k]);
+      mkServerProducts.forEach(p => {
+        MK_PRODUCTS_DB[p.sku] = {
+          sku: p.sku,
+          name: p.name || p.title,
+          title: p.title || p.name,
+          cat: p.catLabel || p.catKey || 'Hardware',
+          catKey: p.catKey || 'laptop',
+          cpu: p.cpu || '',
+          ram: p.ram || '',
+          storage: p.storage || '',
+          gpu: p.gpu || '',
+          screen: p.screen || '',
+          price: Number(p.price) || 0,
+          stock: Number(p.stock) || 0,
+          img: p.img || '',
+          badge: p.badge || 'Garantía Oficial',
+          offer: p.offer || '',
+          specs: p.specs || ''
+        };
+      });
+      mkRenderCatalogGrid();
+    }
+    if (Array.isArray(data.coupons)) {
+      mkServerCoupons = data.coupons;
+      // Si hay un cupón activo en el carrito, actualizar su valor si fue editado por admin
+      if (mkActiveCoupon) {
+        const updated = mkServerCoupons.find(c => c.code === mkActiveCoupon.code && c.active);
+        if (updated) {
+          mkActiveCoupon = {
+            code: updated.code,
+            rate: updated.type === 'percent' ? (Number(updated.value) / 100) : 0,
+            fixed: updated.type === 'fixed' ? Number(updated.value) : 0,
+            label: updated.label || updated.code
+          };
+        } else {
+          mkActiveCoupon = null;
+        }
+      }
+      mkRenderCouponChips();
+    }
+    mkRenderCart();
+  }
+
+  function mkRenderCatalogGrid() {
+    const grid = document.querySelector('.mk-grid');
+    if (!grid || !mkServerProducts.length) return;
+    grid.innerHTML = mkServerProducts.map(p => {
+      const pen = Number(p.price) || 0;
+      const usd = pen / MK_TC;
+      const mainPrice = (mkCurrency === 'USD')
+        ? '$ ' + usd.toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 }) + ' USD'
+        : 'S/ ' + pen.toLocaleString('es-PE', { minimumFractionDigits:2, maximumFractionDigits:2 });
+      const subPrice = (mkCurrency === 'USD')
+        ? 'S/ ' + pen.toLocaleString('es-PE', { minimumFractionDigits:2, maximumFractionDigits:2 }) + ' PEN'
+        : '$ ' + usd.toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 }) + ' USD';
+      const specsHtml = mkEscapeHtml(p.specs || '').replace(/\n/g, '<br/>');
+      const offerHtml = p.offer ? `<span class="mk-offer-tag">🔥 OFERTA ${mkEscapeHtml(p.offer)}</span>` : '';
+      const searchName = ((p.title || p.name || '') + ' ' + p.sku + ' ' + (p.specs || '')).toLowerCase();
+      return `<div class="mk-card" data-cat="${mkEscapeHtml(p.catKey || 'laptop')}" data-name="${mkEscapeHtml(searchName)}">
+        <div class="mk-card-img">
+          <span class="mk-xmas-badge">${mkEscapeHtml(p.badge || 'Garantía Oficial')}</span>
+          <span class="mk-stock-tag" data-stock-sku="${mkEscapeHtml(p.sku)}">Stock: ${Number(p.stock) || 0} und.</span>
+          <img src="${mkEscapeHtml(p.img || '')}" alt="${mkEscapeHtml(p.name || p.title)}" />
+          ${offerHtml}
+        </div>
+        <div class="mk-card-body">
+          <div>
+            <span class="mk-sku">Código: ${mkEscapeHtml(p.sku)}</span>
+            <h3 class="mk-card-title">${mkEscapeHtml(p.title || p.name)}</h3>
+            <div class="mk-specs-list">${specsHtml}</div>
+          </div>
+          <div class="mk-card-foot">
+            <div>
+              <span class="mk-price">${mainPrice}</span>
+              <span class="mk-usd">${subPrice}</span>
+            </div>
+            <button class="mk-add" data-sku="${mkEscapeHtml(p.sku)}" data-name="${mkEscapeHtml(p.name || p.title)}" data-price="${pen}">🛒 Agregar al Carrito</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+    // Actualizar filtros dinámicos por categoría (incluye Periféricos y Otros si tienen productos)
+    const counts = { all: mkServerProducts.length, laptop: 0, workstation: 0, server: 0, monitor: 0, periferico: 0, otros: 0 };
+    mkServerProducts.forEach(p => {
+      const k = (counts[p.catKey] !== undefined) ? p.catKey : 'otros';
+      counts[k]++;
+    });
+    const catDefs = [
+      ['all', `Todos los Equipos (${counts.all})`, true],
+      ['laptop', `Laptops (${counts.laptop})`, counts.laptop > 0],
+      ['workstation', `PCs / Workstations (${counts.workstation})`, counts.workstation > 0],
+      ['server', `Servidores (${counts.server})`, counts.server > 0],
+      ['monitor', `Monitores (${counts.monitor})`, counts.monitor > 0],
+      ['periferico', `Accesorios / Periféricos (${counts.periferico})`, counts.periferico > 0],
+      ['otros', `Otros (${counts.otros})`, counts.otros > 0]
+    ];
+    const filtersWrap = document.getElementById('mk-cat-filters');
+    if (filtersWrap) {
+      filtersWrap.innerHTML = catDefs
+        .filter(d => d[2])
+        .map(d => `<button class="mk-filter-btn${activeCat === d[0] ? ' active' : ''}" data-cat-btn="${d[0]}" onclick="mkSetCat('${d[0]}', this)">${d[1]}</button>`)
+        .join('');
+    }
+
+    mkInitCompareButtons();
+    mkUpdateStockBadges();
+    mkFilter();
+  }
+
+  function mkRenderCouponChips() {
+    if (window.mkUpdatePopupFromCoupons) { window.mkUpdatePopupFromCoupons(mkServerCoupons); }
+    const msgEl = document.getElementById('mk-coupon-msg');
+    if (!msgEl) return;
+    if (mkActiveCoupon) {
+      const dTxt = mkActiveCoupon.rate > 0
+        ? `-${Math.round(mkActiveCoupon.rate * 100)}% de descuento`
+        : `-S/ ${Number(mkActiveCoupon.fixed).toFixed(2)}`;
+      msgEl.innerHTML = `✅ Cupón <strong>${mkEscapeHtml(mkActiveCoupon.code)}</strong> aplicado (${dTxt}).`;
+      msgEl.style.color = '#34d399';
+      return;
+    }
+    msgEl.innerHTML = '';
+  }
+
+  async function mkSyncFromServer() {
+    try {
+      const res = await fetch('/mk-api.php?action=state&_=' + Date.now());
+      const data = await res.json();
+      mkApplyServerState(data);
+    } catch (e) {}
+  }
+
+  function mkFormatMoney(penAmount) {
+    const val = Number(penAmount) || 0;
+    if (mkCurrency === 'USD') {
+      const usd = val / MK_TC;
+      return '$ ' + usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD';
+    }
+    return 'S/ ' + val.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function mkToggleCurrency() {
+    mkCurrency = (mkCurrency === 'PEN') ? 'USD' : 'PEN';
+    const btn = document.getElementById('mk-curr-btn');
+    if (btn) {
+      btn.innerHTML = (mkCurrency === 'PEN') ? '🇵🇪 S/ PEN' : '🇺🇸 $ USD';
+    }
+    document.querySelectorAll('.mk-card').forEach(card => {
+      const addBtn = card.querySelector('.mk-add[data-price]');
+      const priceEl = card.querySelector('.mk-price');
+      const usdEl = card.querySelector('.mk-usd');
+      if (addBtn && priceEl && usdEl) {
+        const pen = Number(addBtn.dataset.price) || 0;
+        const usd = pen / MK_TC;
+        if (mkCurrency === 'USD') {
+          priceEl.textContent = '$ ' + usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD';
+          usdEl.textContent = 'S/ ' + pen.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' PEN';
+        } else {
+          priceEl.textContent = 'S/ ' + pen.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          usdEl.textContent = '$ ' + usd.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USD';
+        }
+      }
+    });
+    mkRenderCart();
+  }
+
+  function mkGetCart() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(MK_CART_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) { return []; }
+  }
+
+  function mkSetCart(items) {
+    try { localStorage.setItem(MK_CART_KEY, JSON.stringify(items)); } catch (e) {}
+  }
+
+  function mkGetAvailableStock(sku) {
+    const serverAvail = (mkServerStock[sku] !== undefined) ? Number(mkServerStock[sku]) : (MK_PRODUCTS_DB[sku]?.stock ?? 10);
+    const inCart = Number(mkGetCart().find(i => i.sku === sku)?.qty) || 0;
+    return Math.max(0, serverAvail - inCart);
+  }
+
+  function mkUpdateStockBadges() {
+    const cart = mkGetCart();
+    document.querySelectorAll('[data-stock-sku]').forEach(el => {
+      const sku = el.getAttribute('data-stock-sku');
+      const serverAvail = (mkServerStock[sku] !== undefined) ? Number(mkServerStock[sku]) : (MK_PRODUCTS_DB[sku]?.stock ?? 10);
+      const cartQty = Number(cart.find(i => i.sku === sku)?.qty) || 0;
+      const avail = Math.max(0, serverAvail - cartQty);
+      const isTableCell = el.tagName === 'TD';
+
+      if (avail === 0) {
+        el.textContent = isTableCell ? 'Agotado (0)' : '🚫 Agotado (0 und.)';
+        el.style.color = '#fca5a5';
+        if (!isTableCell) el.style.borderColor = '#ef4444';
+      } else if (cartQty > 0) {
+        el.textContent = isTableCell ? `${avail} disp. (-${cartQty})` : `Stock: ${avail} und. (${cartQty} en carrito)`;
+        el.style.color = '#34d399';
+        if (!isTableCell) el.style.borderColor = '#34d399';
+      } else {
+        el.textContent = isTableCell ? `${avail} und.` : `Stock: ${avail} und.`;
+        el.style.color = isTableCell ? '#e2e8f0' : 'var(--xmas-gold)';
+        if (!isTableCell) el.style.borderColor = 'var(--xmas-border)';
+      }
+    });
+
+    document.querySelectorAll('.mk-add[data-sku]').forEach(btn => {
+      const sku = btn.getAttribute('data-sku');
+      const avail = mkGetAvailableStock(sku);
+      if (!btn.dataset.origLabel) {
+        btn.dataset.origLabel = btn.innerHTML;
+      }
+      if (avail <= 0) {
+        btn.disabled = true;
+        btn.style.opacity = '0.5';
+        btn.style.cursor = 'not-allowed';
+        btn.innerHTML = '🚫 Agotado';
+      } else {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.style.cursor = 'pointer';
+        btn.innerHTML = btn.dataset.origLabel;
+      }
+    });
+  }
+
+  // Inyectar botón Comparar en cada tarjeta automáticamente
+  function mkInitCompareButtons() {
+    document.querySelectorAll('.mk-card').forEach(card => {
+      const foot = card.querySelector('.mk-card-foot');
+      const addBtn = card.querySelector('.mk-add[data-sku]');
+      if (foot && addBtn && !foot.querySelector('.mk-cmp-card-btn')) {
+        const sku = addBtn.dataset.sku;
+        const wrap = document.createElement('div');
+        wrap.style.display = 'flex';
+        wrap.style.flexDirection = 'column';
+        wrap.style.gap = '5px';
+        wrap.style.alignItems = 'flex-end';
+        const cmpBtn = document.createElement('button');
+        cmpBtn.type = 'button';
+        cmpBtn.className = 'mk-cmp-btn mk-cmp-card-btn';
+        cmpBtn.dataset.cmpSku = sku;
+        cmpBtn.innerHTML = '⚖️ Comparar';
+        cmpBtn.onclick = function() { mkToggleCompare(sku); };
+        addBtn.parentNode.insertBefore(wrap, addBtn);
+        wrap.appendChild(addBtn);
+        wrap.appendChild(cmpBtn);
+      }
+    });
+    mkUpdateCompareUI();
+  }
+
+  function mkGetCompareList() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(MK_CMP_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function mkToggleCompare(sku) {
+    let list = mkGetCompareList();
+    if (list.includes(sku)) {
+      list = list.filter(s => s !== sku);
+    } else {
+      if (list.length >= 4) {
+        alert('Puedes comparar hasta un máximo de 4 equipos al mismo tiempo.');
+        return;
+      }
+      list.push(sku);
+    }
+    localStorage.setItem(MK_CMP_KEY, JSON.stringify(list));
+    mkUpdateCompareUI();
+  }
+
+  function mkClearCompare() {
+    localStorage.setItem(MK_CMP_KEY, '[]');
+    mkUpdateCompareUI();
+    mkOpenCompareModal();
+  }
+
+  function mkUpdateCompareUI() {
+    const list = mkGetCompareList();
+    const countEl = document.getElementById('mk-cmp-count');
+    if (countEl) countEl.textContent = list.length;
+    document.querySelectorAll('.mk-cmp-card-btn').forEach(btn => {
+      const active = list.includes(btn.dataset.cmpSku);
+      btn.classList.toggle('active', active);
+      btn.innerHTML = active ? '✔ Comparando' : '⚖️ Comparar';
+    });
+  }
+
+  function mkOpenCompareModal() {
+    const list = mkGetCompareList();
+    const body = document.getElementById('mk-compare-body');
+    if (list.length === 0) {
+      body.innerHTML = '<p style="color:#cbd5e1; padding:14px 0;">Aún no has seleccionado equipos para comparar. Haz clic en el botón <strong>"⚖️ Comparar"</strong> debajo de cualquier producto del catálogo (puedes elegir de 2 a 4 equipos).</p>';
+    } else {
+      const items = list.map(sku => MK_PRODUCTS_DB[sku]).filter(Boolean);
+      const cols = items.map(p => `<th style="padding:12px; border:1px solid var(--xmas-border); background:#151e32; color:var(--xmas-gold); min-width:190px;">${p.name}<br/><span style="font-size:0.74rem; color:#cbd5e1;">${p.sku}</span></th>`).join('');
+      const row = (label, fn) => `<tr><td style="padding:10px; border:1px solid var(--xmas-border); font-weight:700; color:var(--xmas-gold); background:#090d16;">${label}</td>${items.map(p => `<td style="padding:10px; border:1px solid var(--xmas-border); color:#f1f5f9;">${fn(p)}</td>`).join('')}</tr>`;
+      body.innerHTML = `<table style="width:100%; border-collapse:collapse; font-size:0.83rem;">
+        <thead><tr><th style="padding:12px; border:1px solid var(--xmas-border); background:#1e293b; color:#fff;">Especificación</th>${cols}</tr></thead>
+        <tbody>
+          ${row('Categoría', p => p.cat)}
+          ${row('Procesador / Panel', p => p.cpu)}
+          ${row('Memoria RAM / Frecuencia', p => p.ram)}
+          ${row('Almacenamiento / Puertos', p => p.storage)}
+          ${row('Video / Controladora', p => p.gpu)}
+          ${row('Pantalla / Chasis', p => p.screen)}
+          ${row('Precio Contado', p => '<strong style="color:var(--xmas-gold); font-size:1rem;">' + mkFormatMoney(p.price) + '</strong>')}
+          ${row('Stock en Vivo', p => mkGetAvailableStock(p.sku) + ' unidades')}
+          ${row('Acción', p => `<button type="button" class="mk-add" data-sku="${p.sku}" data-name="${p.name}" data-price="${p.price}">🛒 Agregar al Carrito</button>`)}
+        </tbody>
+      </table>`;
+    }
+    document.getElementById('mk-compare-modal').classList.add('open');
+  }
+
+  function mkSetCoupon(code) {
+    const inp = document.getElementById('mk-coupon-input');
+    if (inp) inp.value = code;
+    mkApplyCoupon();
+  }
+
+  function mkApplyCoupon() {
+    const code = (document.getElementById('mk-coupon-input')?.value || '').trim().toUpperCase();
+    const msgEl = document.getElementById('mk-coupon-msg');
+    const found = mkServerCoupons.find(c => c.code.toUpperCase() === code && c.active);
+    if (found) {
+      const val = Number(found.value) || 0;
+      mkActiveCoupon = {
+        code: found.code,
+        rate: found.type === 'percent' ? (val / 100) : 0,
+        fixed: found.type === 'fixed' ? val : 0,
+        label: found.label || found.code
+      };
+      const dTxt = found.type === 'percent' ? `-${val}% de descuento` : `-S/ ${val.toFixed(2)}`;
+      msgEl.innerHTML = `✅ Cupón <strong>${mkEscapeHtml(found.code)}</strong> aplicado (${dTxt}).`;
+      msgEl.style.color = '#34d399';
+    } else {
+      mkActiveCoupon = null;
+      msgEl.innerHTML = '❌ Cupón no válido o expirado.';
+      msgEl.style.color = '#fca5a5';
+    }
+    mkRenderCart();
+  }
+
+  function mkCalculateCartTotals(cart) {
+    const rawTotal = cart.reduce((acc, item) => acc + (Number(item.price) || 0) * (Number(item.qty) || 1), 0);
+    let discount = 0;
+    if (mkActiveCoupon && rawTotal > 0) {
+      if (mkActiveCoupon.rate > 0) discount = rawTotal * mkActiveCoupon.rate;
+      else if (mkActiveCoupon.fixed > 0) discount = Math.min(rawTotal, mkActiveCoupon.fixed);
+    }
+    const finalTotal = Math.max(0, rawTotal - discount);
+    const subtotal = finalTotal / 1.18;
+    const igv = finalTotal - subtotal;
+    return { rawTotal, discount, subtotal, igv, finalTotal };
+  }
+
+  function mkRenderCart() {
+    const cart = mkGetCart();
+    const totalQty = cart.reduce((acc, item) => acc + (Number(item.qty) || 0), 0);
+    const countEl = document.getElementById('mk-count');
+    if (countEl) countEl.textContent = totalQty;
+
+    mkUpdateStockBadges();
+
+    const container = document.getElementById('mk-items');
+    if (!container) return;
+
+    const actionsEl = document.getElementById('mk-cart-actions');
+    const receiptEl = document.getElementById('mk-order-receipt');
+    const checkoutEl = document.getElementById('mk-checkout-form');
+    const couponBox = document.getElementById('mk-coupon-box');
+
+    if (cart.length === 0) {
+      container.innerHTML = '<p style="color:#94a3b8; margin:8px 0;">Tu carrito está vacío. Haz clic en "🛒 Agregar al Carrito" en cualquier equipo o en la tabla del Catálogo.</p>';
+      document.getElementById('mk-subtotal').textContent = mkFormatMoney(0);
+      document.getElementById('mk-igv').textContent = mkFormatMoney(0);
+      document.getElementById('mk-total').textContent = mkFormatMoney(0);
+      document.getElementById('mk-discount-row').style.display = 'none';
+      if (checkoutEl) checkoutEl.style.display = 'none';
+      if (actionsEl && (!receiptEl || receiptEl.style.display === 'none')) {
+        actionsEl.style.display = 'flex';
+      }
+      return;
+    }
+
+    if (couponBox && (!receiptEl || receiptEl.style.display === 'none')) {
+      couponBox.style.display = 'block';
+    }
+
+    if (actionsEl) {
+      const formOpen = checkoutEl && checkoutEl.style.display === 'block';
+      actionsEl.style.display = formOpen ? 'none' : 'flex';
+    }
+
+    container.innerHTML = cart.map((item, idx) => {
+      const price = Number(item.price) || 0;
+      const qty = Number(item.qty) || 1;
+      const avail = mkGetAvailableStock(item.sku);
+      return `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid rgba(245,196,81,0.2); gap:8px;">
+        <div style="flex:1;">
+          <div style="font-weight:700; color:#fff;">${item.name}</div>
+          <div style="font-size:0.75rem; color:var(--xmas-gold);">Código: ${item.sku} • ${mkFormatMoney(price)} c/u • <span style="color:#34d399;">Disp: ${avail}</span></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:5px;">
+          <button type="button" class="mk-qty-btn" onclick="mkChangeQty(${idx}, -1)">-</button>
+          <span style="font-weight:700; min-width:18px; text-align:center;">${qty}</span>
+          <button type="button" class="mk-qty-btn" onclick="mkChangeQty(${idx}, 1)">+</button>
+        </div>
+      </div>`;
+    }).join('');
+
+    const { discount, subtotal, igv, finalTotal } = mkCalculateCartTotals(cart);
+    const discRow = document.getElementById('mk-discount-row');
+    if (discount > 0) {
+      discRow.style.display = 'flex';
+      document.getElementById('mk-discount-val').textContent = '- ' + mkFormatMoney(discount);
+    } else {
+      discRow.style.display = 'none';
+    }
+    document.getElementById('mk-subtotal').textContent = mkFormatMoney(subtotal);
+    document.getElementById('mk-igv').textContent = mkFormatMoney(igv);
+    document.getElementById('mk-total').textContent = mkFormatMoney(finalTotal);
+  }
+
+  function mkToggleCart() {
+    mkRenderCart();
+    document.getElementById('mk-drawer')?.classList.toggle('open');
+  }
+
+  function mkAdd(sku, name, price) {
+    if (mkGetAvailableStock(sku) <= 0) {
+      alert('¡Stock agotado! Ya no quedan más unidades disponibles de este equipo.');
+      return;
+    }
+    const receiptEl = document.getElementById('mk-order-receipt');
+    if (receiptEl) receiptEl.style.display = 'none';
+    const itemsEl = document.getElementById('mk-items');
+    if (itemsEl) itemsEl.style.display = 'block';
+    const totalsEl = document.getElementById('mk-totals-box');
+    if (totalsEl) totalsEl.style.display = 'block';
+    const couponBox = document.getElementById('mk-coupon-box');
+    if (couponBox) couponBox.style.display = 'block';
+    const actionsEl = document.getElementById('mk-cart-actions');
+    if (actionsEl) {
+      const checkoutEl = document.getElementById('mk-checkout-form');
+      const formOpen = checkoutEl && checkoutEl.style.display === 'block';
+      actionsEl.style.display = formOpen ? 'none' : 'flex';
+    }
+
+    const cart = mkGetCart();
+    const numericPrice = Number(price) || 0;
+    const existing = cart.find(i => i.sku === sku);
+    if (existing) {
+      existing.qty = (Number(existing.qty) || 0) + 1;
+    } else {
+      cart.push({ sku, name, price: numericPrice, qty: 1 });
+    }
+    mkSetCart(cart);
+    mkRenderCart();
+    document.getElementById('mk-drawer')?.classList.add('open');
+  }
+
+  function mkChangeQty(idx, delta) {
+    const cart = mkGetCart();
+    if (!cart[idx]) return;
+    if (delta > 0 && mkGetAvailableStock(cart[idx].sku) <= 0) {
+      alert('No hay más unidades disponibles en stock para este equipo.');
+      return;
+    }
+    cart[idx].qty = (Number(cart[idx].qty) || 0) + delta;
+    if (cart[idx].qty <= 0) {
+      cart.splice(idx, 1);
+    }
+    mkSetCart(cart);
+    mkRenderCart();
+  }
+
+  function mkClearCart() {
+    mkSetCart([]);
+    mkResetAfterOrder();
+  }
+
+  function mkResetAfterOrder() {
+    const receiptEl = document.getElementById('mk-order-receipt');
+    if (receiptEl) receiptEl.style.display = 'none';
+    const itemsEl = document.getElementById('mk-items');
+    if (itemsEl) itemsEl.style.display = 'block';
+    const totalsEl = document.getElementById('mk-totals-box');
+    if (totalsEl) totalsEl.style.display = 'block';
+    const couponBox = document.getElementById('mk-coupon-box');
+    if (couponBox) couponBox.style.display = 'block';
+    const actionsEl = document.getElementById('mk-cart-actions');
+    if (actionsEl) {
+      const checkoutEl = document.getElementById('mk-checkout-form');
+      const formOpen = checkoutEl && checkoutEl.style.display === 'block';
+      actionsEl.style.display = formOpen ? 'none' : 'flex';
+    }
+    mkRenderCart();
+  }
+
+  // Validaciones estrictas según normas de Perú (RENIEC DNI 8 dígitos / SUNAT RUC 11 dígitos)
+  function mkOnDocTypeChange() {
+    const type = document.getElementById('chk-doctype').value;
+    const docInp = document.getElementById('chk-doc');
+    const lblDoc = document.getElementById('lbl-chk-doc');
+    const lblName = document.getElementById('lbl-chk-name');
+    const nameInp = document.getElementById('chk-name');
+    docInp.value = '';
+    if (type === 'RUC') {
+      docInp.maxLength = 11;
+      docInp.placeholder = 'Ej: 20506789123';
+      lblDoc.textContent = 'N° de RUC:';
+      lblName.textContent = 'Razón Social:';
+      nameInp.placeholder = 'Ej: Inversiones Tecnológicas Perú S.A.C.';
+    } else {
+      docInp.maxLength = 8;
+      docInp.placeholder = 'Ej: 72849103';
+      lblDoc.textContent = 'N° de DNI:';
+      lblName.textContent = 'Nombres y Apellidos Completos:';
+      nameInp.placeholder = 'Ej: Juan Carlos Pérez Gómez';
+    }
+  }
+
+  function mkFilterNumericInput(el) {
+    const max = Number(el.maxLength) || 11;
+    el.value = el.value.replace(/\D/g, '').slice(0, max);
+  }
+
+  function mkFilterNameInput(el) {
+    const type = document.getElementById('chk-doctype')?.value || 'DNI';
+    if (type === 'DNI') {
+      // En Boleta (Persona natural), solo permitir letras y espacios
+      el.value = el.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚñÑüÜ\s]/g, '');
+    }
+  }
+
+  function mkFormatCardExp(el) {
+    let v = el.value.replace(/\D/g, '').slice(0, 4);
+    if (v.length >= 3) {
+      v = v.slice(0, 2) + '/' + v.slice(2, 4);
+    }
+    el.value = v;
+  }
+
+  function mkOnDeliveryChange() {
+    const mode = document.getElementById('chk-delivery-type').value;
+    document.getElementById('chk-store-wrap').style.display = (mode === 'Recojo en Tienda') ? 'block' : 'none';
+    document.getElementById('chk-address-wrap').style.display = (mode === 'Recojo en Tienda') ? 'none' : 'block';
+  }
+
+  function mkOnPayMethodChange() {
+    const pay = document.getElementById('chk-pay').value;
+    document.getElementById('pay-box-yape').style.display = pay.includes('Yape') ? 'block' : 'none';
+    document.getElementById('pay-box-card').style.display = pay.includes('Tarjeta') ? 'block' : 'none';
+    document.getElementById('pay-box-bank').style.display = pay.includes('Transferencia') ? 'block' : 'none';
+  }
+
+  function mkShowCheckout() {
+    const cart = mkGetCart();
+    if (cart.length === 0) {
+      alert('Primero agrega al menos un producto al carrito.');
+      return;
+    }
+    const receiptEl = document.getElementById('mk-order-receipt');
+    if (receiptEl) receiptEl.style.display = 'none';
+    const checkoutEl = document.getElementById('mk-checkout-form');
+    if (checkoutEl) checkoutEl.style.display = 'block';
+    const actionsEl = document.getElementById('mk-cart-actions');
+    if (actionsEl) actionsEl.style.display = 'none';
+    const errEl = document.getElementById('chk-error-msg');
+    if (errEl) errEl.style.display = 'none';
+  }
+
+  function mkCancelCheckout() {
+    const checkoutEl = document.getElementById('mk-checkout-form');
+    if (checkoutEl) checkoutEl.style.display = 'none';
+    const actionsEl = document.getElementById('mk-cart-actions');
+    if (actionsEl) actionsEl.style.display = 'flex';
+  }
+
+  function mkShowValidationError(msg) {
+    const errEl = document.getElementById('chk-error-msg');
+    if (errEl) {
+      errEl.innerHTML = '⚠️ ' + msg;
+      errEl.style.display = 'block';
+      errEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+      alert(msg);
+    }
+  }
+
+  async function mkConfirmOrder() {
+    const cart = mkGetCart();
+    if (cart.length === 0) {
+      alert('Primero agrega al menos un producto al carrito.');
+      return;
+    }
+
+    const docType = document.getElementById('chk-doctype').value;
+    const docNum = document.getElementById('chk-doc').value.trim();
+    const customerName = document.getElementById('chk-name').value.trim();
+    const phone = document.getElementById('chk-phone').value.trim();
+    const deliveryType = document.getElementById('chk-delivery-type').value;
+    const address = (deliveryType === 'Recojo en Tienda')
+      ? document.getElementById('chk-store-select').value
+      : document.getElementById('chk-address').value.trim();
+    const payMethod = document.getElementById('chk-pay').value;
+
+    // 1. Validar DNI (8 dígitos exactos) o RUC SUNAT (11 dígitos que inicien con 10 o 20)
+    if (docType === 'DNI') {
+      if (!/^\d{8}$/.test(docNum)) {
+        mkShowValidationError('Norma RENIEC Perú: El DNI debe tener exactamente <strong>8 dígitos numéricos</strong> (actualmente ingresaste ' + docNum.length + ').');
+        return;
+      }
+      if (customerName.length < 5 || customerName.split(/\s+/).length < 2) {
+        mkShowValidationError('Por favor ingresa tus <strong>Nombres y Apellidos completos</strong> (solo letras, mínimo nombre y apellido).');
+        return;
+      }
+    } else {
+      if (!/^(10|20|15|17)\d{9}$/.test(docNum)) {
+        mkShowValidationError('Norma SUNAT Perú: El RUC debe tener exactamente <strong>11 dígitos numéricos</strong> y empezar con <strong>10</strong> (Persona Natural con Negocio) o <strong>20</strong> (Persona Jurídica).');
+        return;
+      }
+      if (customerName.length < 4) {
+        mkShowValidationError('Por favor ingresa la <strong>Razón Social</strong> válida de la empresa.');
+        return;
+      }
+    }
+
+    // 2. Validar Celular Peruano (9 dígitos empezando con 9)
+    if (!/^9\d{8}$/.test(phone)) {
+      mkShowValidationError('Norma Osiptel Perú: El número de celular debe tener exactamente <strong>9 dígitos numéricos</strong> y empezar con el dígito <strong>9</strong> (Ej: 987654321).');
+      return;
+    }
+
+    // 3. Validar Dirección si eligió Envío a Domicilio
+    if (deliveryType !== 'Recojo en Tienda' && address.length < 8) {
+      mkShowValidationError('Por favor ingresa la <strong>dirección exacta y distrito/provincia</strong> para el envío.');
+      return;
+    }
+
+    // 4. Validar Pasarela de Pago elegida
+    let payRef = '';
+    let installments = 'Pago Directo';
+    if (payMethod.includes('Yape')) {
+      const yapeCode = document.getElementById('chk-yape-code').value.trim();
+      if (!/^\d{6}$/.test(yapeCode)) {
+        mkShowValidationError('Ingresa el <strong>Código de Aprobación de Yape / Plin de 6 dígitos numéricos</strong> que aparece en tu aplicativo.');
+        return;
+      }
+      payRef = 'YAPE-' + yapeCode;
+    } else if (payMethod.includes('Tarjeta')) {
+      const cardNum = document.getElementById('chk-card-num').value.trim();
+      const cardExp = document.getElementById('chk-card-exp').value.trim();
+      const cardCvv = document.getElementById('chk-card-cvv').value.trim();
+      installments = document.getElementById('chk-card-cuotas').value;
+      if (!/^\d{16}$/.test(cardNum)) {
+        mkShowValidationError('El número de tarjeta Visa/Mastercard debe tener exactamente <strong>16 dígitos numéricos</strong>.');
+        return;
+      }
+      if (!/^(0[1-9]|1[0-2])\/(2[6-9]|3[0-5])$/.test(cardExp)) {
+        mkShowValidationError('Ingresa una fecha de vencimiento válida en formato <strong>MM/AA</strong> (mes 01-12 y año 26 en adelante, ej: 08/28).');
+        return;
+      }
+      if (!/^\d{3}$/.test(cardCvv)) {
+        mkShowValidationError('El código de seguridad <strong>CVV</strong> debe tener exactamente <strong>3 dígitos numéricos</strong>.');
+        return;
+      }
+      payRef = 'VISA-****' + cardNum.slice(-4);
+    } else {
+      const bankOp = document.getElementById('chk-bank-op').value.trim();
+      if (!/^\d{6,8}$/.test(bankOp)) {
+        mkShowValidationError('Ingresa el <strong>N° de Operación Bancaria BCP/Interbank (de 6 a 8 dígitos numéricos)</strong>.');
+        return;
+      }
+      payRef = 'OP-' + bankOp;
+    }
+
+    document.getElementById('chk-error-msg').style.display = 'none';
+
+    const { discount, subtotal, igv, finalTotal } = mkCalculateCartTotals(cart);
+    const orderNum = 'MK-2026-' + Math.floor(1000 + Math.random() * 9000);
+
+    const payload = {
+      action: 'create_order',
+      order: {
+        orderNum,
+        docType,
+        docNum,
+        customerName,
+        phone,
+        deliveryType,
+        address,
+        payMethod,
+        payRef,
+        installments,
+        couponCode: mkActiveCoupon ? mkActiveCoupon.code : '',
+        discount,
+        subtotal,
+        igv,
+        total: finalTotal,
+        items: cart
+      }
+    };
+
+    let savedOrder = payload.order;
+    savedOrder.invoiceType = (docType === 'RUC') ? 'FACTURA ELECTRÓNICA' : 'BOLETA DE VENTA ELECTRÓNICA';
+    savedOrder.invoiceNum = (docType === 'RUC') ? 'F001-0000105' : 'B001-0000249';
+    savedOrder.status = 1;
+    savedOrder.statusText = 'Orden Recibida y Pago Verificado';
+    savedOrder.createdAt = new Date().toLocaleString('es-PE');
+
+    try {
+      const res = await fetch('/mk-api.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        savedOrder = data.order;
+        mkServerStock = data.stock;
+        mkServerOrders = data.orders;
+      } else if (data && data.error) {
+        mkShowValidationError(data.error);
+        return;
+      }
+    } catch (e) {}
+
+    const itemsSummary = cart.map(item => {
+      const lineTotal = (Number(item.price) || 0) * (Number(item.qty) || 1);
+      return `<div style="display:flex; justify-content:space-between; gap:8px; font-size:0.78rem; color:#e2e8f0; border-bottom:1px dashed rgba(52,211,153,0.25); padding:3px 0;">
+        <span>${Number(item.qty) || 1}x ${item.name}</span>
+        <span style="white-space:nowrap; color:var(--xmas-gold);">${mkFormatMoney(lineTotal)}</span>
+      </div>`;
+    }).join('');
+
+    const receipt = document.getElementById('mk-order-receipt');
+    receipt.innerHTML = `
+      <div style="color:#34d399; font-weight:800; font-size:0.92rem; margin-bottom:6px;">✅ ¡${savedOrder.invoiceType} EMITIDA!</div>
+      <div><strong>Serie SUNAT:</strong> <span style="color:#fff; font-weight:800;">${savedOrder.invoiceNum}</span> | <strong>Orden:</strong> <span style="color:var(--xmas-gold); font-weight:800;">${savedOrder.orderNum}</span></div>
+      <div><strong>Cliente (${savedOrder.docType}):</strong> ${savedOrder.customerName} (${savedOrder.docNum})</div>
+      <div><strong>Celular:</strong> ${savedOrder.phone}</div>
+      <div><strong>Entrega:</strong> ${savedOrder.address}</div>
+      <div><strong>Pago:</strong> ${savedOrder.payMethod} (${savedOrder.payRef})</div>
+      <div style="margin:8px 0; padding:6px 8px; background:rgba(9,13,22,0.75); border-radius:8px; border:1px solid rgba(52,211,153,0.25);">
+        <div style="font-weight:700; color:#a7f3d0; font-size:0.76rem; margin-bottom:4px;">Equipos adquiridos (Stock descontado en servidor):</div>
+        ${itemsSummary}
+        <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:#cbd5e1; margin-top:5px;">
+          <span>Op. Gravada: ${mkFormatMoney(savedOrder.subtotal)}</span>
+          <span>IGV (18%): ${mkFormatMoney(savedOrder.igv)}</span>
+        </div>
+      </div>
+      <div><strong>Total Pagado:</strong> <span style="color:var(--xmas-gold); font-weight:800; font-size:0.98rem;">${mkFormatMoney(savedOrder.total)}</span></div>
+      <div style="display:flex; flex-direction:column; gap:6px; margin-top:10px;">
+        <button type="button" onclick="mkShowSunatInvoice('${savedOrder.orderNum}')" class="mk-btn-gold" style="margin:0; width:100%; text-align:center; padding:8px 12px; font-size:0.8rem;">🖨️ Ver / Imprimir ${savedOrder.invoiceType} (QR SUNAT)</button>
+        <button type="button" onclick="mkOpenTracking('${savedOrder.orderNum}')" style="width:100%; background:#090d16; border:1px solid var(--xmas-gold); color:var(--xmas-gold); border-radius:99px; padding:7px 12px; font-size:0.78rem; font-weight:700; cursor:pointer;">🚚 Hacer Seguimiento en Vivo (${savedOrder.orderNum})</button>
+        <button type="button" onclick="mkResetAfterOrder()" style="width:100%; background:transparent; border:1px solid #34d399; color:#34d399; border-radius:99px; padding:7px 12px; font-size:0.78rem; font-weight:700; cursor:pointer;">🛍️ Realizar otra compra</button>
+      </div>
+    `;
+    receipt.style.display = 'block';
+    document.getElementById('mk-items').style.display = 'none';
+    document.getElementById('mk-totals-box').style.display = 'none';
+    document.getElementById('mk-coupon-box').style.display = 'none';
+    document.getElementById('mk-checkout-form').style.display = 'none';
+    document.getElementById('mk-cart-actions').style.display = 'none';
+    mkActiveCoupon = null;
+    mkSetCart([]);
+    mkRenderCart();
+  }
+
+  // Modal de Comprobante Electrónico SUNAT con QR
+  function mkShowSunatInvoice(orderNum) {
+    const ord = mkServerOrders.find(o => o.orderNum === orderNum);
+    if (!ord) return;
+    const area = document.getElementById('mk-invoice-print-area');
+    const rows = (ord.items || []).map(it => {
+      const unitPrice = Number(it.price) || 0;
+      const unitVal = unitPrice / 1.18;
+      const lineTotal = unitPrice * (Number(it.qty) || 1);
+      return `<tr style="border-bottom:1px solid #cbd5e1;">
+        <td style="padding:7px; text-align:center;">${it.qty}</td>
+        <td style="padding:7px;">${it.sku}</td>
+        <td style="padding:7px;">${it.name}</td>
+        <td style="padding:7px; text-align:right;">S/ ${unitVal.toFixed(2)}</td>
+        <td style="padding:7px; text-align:right;">S/ ${unitPrice.toFixed(2)}</td>
+        <td style="padding:7px; text-align:right; font-weight:700;">S/ ${lineTotal.toFixed(2)}</td>
+      </tr>`;
+    }).join('');
+
+    const qrData = encodeURIComponent(`20506789123|${ord.invoiceType}|${ord.invoiceNum}|${ord.igv}|${ord.total}|${ord.createdAt}|${ord.docType}|${ord.docNum}`);
+    area.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #0f172a; padding-bottom:14px; margin-bottom:14px; gap:14px; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:1.35rem; font-weight:900; color:#991b1b;">MEMORY KINGS PERÚ S.A.C.</div>
+          <div style="font-size:0.78rem; color:#334155;">
+            Casa Matriz: Av. Petit Thouars 5356 (C.C. CompuPalace), Miraflores, Lima<br/>
+            Sucursal: Av. Garcilaso de la Vega 1348 (C.C. CyberPlaza), Cercado de Lima<br/>
+            Central: (01) 425-9900 | Web: www.memorykings.pe
+          </div>
+        </div>
+        <div style="border:2px solid #991b1b; border-radius:8px; padding:10px 18px; text-align:center; min-width:210px;">
+          <div style="font-weight:800; font-size:0.88rem; color:#0f172a;">R.U.C. 20506789123</div>
+          <div style="background:#991b1b; color:#fff; font-weight:800; font-size:0.82rem; padding:4px 8px; margin:4px 0;">${ord.invoiceType}</div>
+          <div style="font-weight:900; font-size:1rem; color:#0f172a;">N° ${ord.invoiceNum}</div>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:0.8rem; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; margin-bottom:14px;">
+        <div><strong>Señor(es) / Razón Social:</strong> ${ord.customerName}</div>
+        <div><strong>${ord.docType}:</strong> ${ord.docNum}</div>
+        <div><strong>Fecha de Emisión:</strong> ${ord.createdAt}</div>
+        <div><strong>N° Orden Web:</strong> ${ord.orderNum}</div>
+        <div><strong>Dirección / Entrega:</strong> ${ord.address}</div>
+        <div><strong>Medio de Pago:</strong> ${ord.payMethod} (${ord.payRef})</div>
+      </div>
+
+      <table style="width:100%; border-collapse:collapse; font-size:0.8rem; margin-bottom:14px;">
+        <thead>
+          <tr style="background:#0f172a; color:#fff;">
+            <th style="padding:8px;">Cant.</th>
+            <th style="padding:8px; text-align:left;">Código</th>
+            <th style="padding:8px; text-align:left;">Descripción del Equipo</th>
+            <th style="padding:8px; text-align:right;">V. Unit (sin IGV)</th>
+            <th style="padding:8px; text-align:right;">P. Unit (inc. IGV)</th>
+            <th style="padding:8px; text-align:right;">Importe</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=105x105&data=${qrData}" alt="QR SUNAT" style="width:95px; height:95px; border:1px solid #cbd5e1; padding:4px;" />
+          <div style="font-size:0.73rem; color:#475569; max-width:250px;">
+            Representación impresa de la <strong>${ord.invoiceType}</strong> autorizada por SUNAT.<br/>
+            Garantía oficial de 12 meses en tiendas Memory Kings Perú.
+          </div>
+        </div>
+        <div style="min-width:230px; font-size:0.83rem;">
+          ${ord.discount > 0 ? `<div style="display:flex; justify-content:space-between; padding:3px 0; color:#15803d;"><span>Descuento (${ord.couponCode}):</span><span>- S/ ${Number(ord.discount).toFixed(2)}</span></div>` : ''}
+          <div style="display:flex; justify-content:space-between; padding:3px 0;"><span>Op. Gravada (S/):</span><span>S/ ${Number(ord.subtotal).toFixed(2)}</span></div>
+          <div style="display:flex; justify-content:space-between; padding:3px 0;"><span>I.G.V. (18%):</span><span>S/ ${Number(ord.igv).toFixed(2)}</span></div>
+          <div style="display:flex; justify-content:space-between; padding:6px 0; border-top:2px solid #0f172a; font-weight:900; font-size:1.02rem; color:#991b1b;"><span>IMPORTE TOTAL:</span><span>S/ ${Number(ord.total).toLocaleString('es-PE', {minimumFractionDigits:2, maximumFractionDigits:2})}</span></div>
+        </div>
+      </div>
+    `;
+    document.getElementById('mk-invoice-modal').classList.add('open');
+  }
+
+  // Modal de Seguimiento de Pedido en Tiempo Real (Privacidad de Datos)
+  async function mkOpenTracking(prefillOrderNum) {
+    await mkSyncFromServer();
+    const inp = document.getElementById('mk-track-input');
+    const resEl = document.getElementById('mk-track-results');
+    if (prefillOrderNum && inp) {
+      inp.value = prefillOrderNum;
+      mkSearchTracking();
+    } else {
+      if (inp) inp.value = '';
+      if (resEl) resEl.innerHTML = '<div style="color:#94a3b8; font-size:0.84rem; padding:8px 0;">Ingresa arriba tu N° de Orden, serie de Boleta/Factura o tu número de DNI/RUC y pulsa <strong>Consultar Estado</strong>.</div>';
+    }
+    document.getElementById('mk-tracking-modal').classList.add('open');
+  }
+
+  async function mkSearchTracking() {
+    const q = (document.getElementById('mk-track-input')?.value || '').trim().toUpperCase();
+    const resEl = document.getElementById('mk-track-results');
+    if (!q) {
+      resEl.innerHTML = '<p style="color:#fca5a5;">Ingresa un N° de Orden (ej. MK-2026-XXXX) o tu DNI/RUC para consultar.</p>';
+      return;
+    }
+    await mkSyncFromServer();
+    const matches = mkServerOrders.filter(o =>
+      o.orderNum.toUpperCase().includes(q) ||
+      (o.invoiceNum && o.invoiceNum.toUpperCase().includes(q)) ||
+      o.docNum === q
+    );
+
+    if (matches.length === 0) {
+      resEl.innerHTML = `<div style="background:#151e32; border:1px solid #ef4444; padding:14px; border-radius:10px; color:#fecaca;">No se encontró ningún pedido registrado con el código o documento <strong>"${q}"</strong>.</div>`;
+      return;
+    }
+
+    const stages = [
+      { step: 1, icon: '🟡', title: '1. Orden Recibida', sub: 'Pago verificado SUNAT' },
+      { step: 2, icon: '📦', title: '2. En Almacén', sub: 'Empacado en Miraflores' },
+      { step: 3, icon: '🚚', title: '3. En Camino', sub: 'Reparto Delivery Express' },
+      { step: 4, icon: '🟢', title: '4. Entregado', sub: 'Recibido por el cliente' }
+    ];
+
+    resEl.innerHTML = matches.map(ord => {
+      const st = Number(ord.status) || 1;
+      const isAnulado = (st === 5);
+      const stepsHtml = isAnulado
+        ? `<div style="grid-column:1 / -1; background:rgba(239,68,68,0.18); border:1px solid #ef4444; color:#fecaca; padding:12px; border-radius:10px; text-align:center; font-weight:800;">🔴 PEDIDO ANULADO (NOTA DE CRÉDITO SUNAT EMITIDA — STOCK DEVUELTO AL ALMACÉN)</div>`
+        : stages.map(s => {
+            const cls = (s.step < st) ? 'done' : (s.step === st ? 'current' : '');
+            return `<div class="mk-step-item ${cls}">
+              <div style="font-size:1.3rem; margin-bottom:4px;">${s.icon}</div>
+              <div>${s.title}</div>
+              <div style="font-size:0.68rem; opacity:0.8; margin-top:2px;">${s.sub}</div>
+            </div>`;
+          }).join('');
+      const itemsTxt = (ord.items || []).map(i => `${i.qty}x ${i.name}`).join(' • ');
+      const badgeColor = isAnulado ? 'background:rgba(239,68,68,0.2); border:1px solid #ef4444; color:#fca5a5;' : 'background:rgba(16,185,129,0.2); border:1px solid #10b981; color:#34d399;';
+
+      return `<div style="background:#151e32; border:1px solid var(--xmas-border); border-radius:12px; padding:16px; margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span style="color:var(--xmas-gold); font-weight:800; font-size:1rem;">Orden ${ord.orderNum}</span>
+            <span style="color:#cbd5e1; font-size:0.8rem; margin-left:8px;">(${ord.invoiceType}: ${ord.invoiceNum})</span>
+          </div>
+          <span style="${badgeColor} padding:3px 10px; border-radius:99px; font-size:0.76rem; font-weight:700;">Estado actual: ${ord.statusText}</span>
+        </div>
+        <div class="mk-step-track">${stepsHtml}</div>
+        <div style="font-size:0.8rem; color:#e2e8f0; line-height:1.6;">
+          <strong>Cliente:</strong> ${ord.customerName} (${ord.docType}: ${ord.docNum}) | <strong>Celular:</strong> ${ord.phone}<br/>
+          <strong>Destino / Sede:</strong> ${ord.address}<br/>
+          <strong>Equipos:</strong> ${itemsTxt} | <strong>Total:</strong> <span style="color:var(--xmas-gold); font-weight:800;">S/ ${Number(ord.total).toFixed(2)}</span>
+        </div>
+        <div style="margin-top:10px;">
+          <button type="button" onclick="mkShowSunatInvoice('${ord.orderNum}')" class="mk-btn-gold" style="padding:7px 15px; font-size:0.76rem; margin:0;">🖨️ Ver / Imprimir Comprobante Electrónico SUNAT</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  // Modal de Panel Administrativo ERP (Pedidos + Productos CRUD + Cupones CRUD)
+  async function mkOpenAdminOrders(tabName) {
+    await mkSyncFromServer();
+    mkRenderAdminTable();
+    mkRenderAdminProductsTable();
+    mkRenderAdminCouponsTable();
+    mkSwitchAdminTab(tabName || 'orders');
+    document.getElementById('mk-admin-modal').classList.add('open');
+  }
+
+  function mkSwitchAdminTab(tab) {
+    ['orders', 'products', 'coupons'].forEach(t => {
+      const pane = document.getElementById('mk-admin-tab-' + t);
+      if (pane) pane.style.display = (t === tab) ? 'block' : 'none';
+    });
+    document.querySelectorAll('.mk-admin-tab').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-adm-tab') === tab);
+    });
+  }
+
+  // ===== CRUD PRODUCTOS (ADMIN) =====
+  function mkRenderAdminProductsTable() {
+    const tbody = document.getElementById('mk-admin-products-tbody');
+    const countEl = document.getElementById('adm-prod-count');
+    if (!tbody) return;
+    const q = (document.getElementById('adm-prod-filter')?.value || '').trim().toLowerCase();
+    const list = mkServerProducts.filter(p => {
+      if (!q) return true;
+      return `${p.sku} ${p.title} ${p.name} ${p.catKey} ${p.catLabel} ${p.offer}`.toLowerCase().includes(q);
+    });
+    if (countEl) countEl.textContent = `${list.length} de ${mkServerProducts.length} productos`;
+    if (list.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="6" style="padding:18px; text-align:center; color:#94a3b8;">No se encontraron productos.</td></tr>';
+      return;
+    }
+    const catNames = { laptop:'Laptop', workstation:'PC / Workstation', server:'Servidor', monitor:'Monitor', periferico:'Accesorios / Periféricos', otros:'Otros' };
+    tbody.innerHTML = list.map(p => {
+      const offerBadge = p.offer ? `<span style="background:#ef4444; color:#fff; font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:99px; margin-left:6px;">🔥 ${mkEscapeHtml(p.offer)}</span>` : '';
+      return `<tr style="border-bottom:1px solid rgba(56,189,248,0.16); background:#151e32;">
+        <td style="padding:8px;"><img src="${mkEscapeHtml(p.img)}" style="width:54px; height:38px; object-fit:cover; border-radius:6px; border:1px solid #334155;" /></td>
+        <td style="padding:8px;"><strong style="color:#38bdf8;">${mkEscapeHtml(p.sku)}</strong><br/><span style="font-size:0.72rem; color:#94a3b8;">${catNames[p.catKey] || p.catKey}</span></td>
+        <td style="padding:8px;"><strong style="color:#fff;">${mkEscapeHtml(p.title || p.name)}</strong>${offerBadge}<br/><span style="font-size:0.71rem; color:#cbd5e1;">${mkEscapeHtml((p.specs || '').replace(/\n/g, ' • '))}</span></td>
+        <td style="padding:8px; font-weight:800; color:#fde68a; white-space:nowrap;">S/ ${Number(p.price).toLocaleString('es-PE',{minimumFractionDigits:2})}</td>
+        <td style="padding:8px; font-weight:700; color:${Number(p.stock)>0?'#34d399':'#fca5a5'}; white-space:nowrap;">${Number(p.stock)} und.</td>
+        <td style="padding:8px; white-space:nowrap;">
+          <button type="button" onclick="mkAdminEditProduct('${mkEscapeHtml(p.sku)}')" style="background:#0284c7; color:#fff; border:none; border-radius:6px; padding:6px 10px; font-size:0.74rem; font-weight:700; cursor:pointer; margin-right:5px;">✏️ Editar</button>
+          <button type="button" onclick="mkAdminDeleteProduct('${mkEscapeHtml(p.sku)}')" style="background:#1e293b; color:#fca5a5; border:1px solid #ef4444; border-radius:6px; padding:6px 10px; font-size:0.74rem; font-weight:700; cursor:pointer;">🗑️ Eliminar</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  function mkAdminResetProdForm() {
+    document.getElementById('adm-prod-orig-sku').value = '';
+    document.getElementById('adm-prod-sku').value = '';
+    document.getElementById('adm-prod-cat').value = 'laptop';
+    document.getElementById('adm-prod-price').value = '';
+    document.getElementById('adm-prod-stock').value = '10';
+    document.getElementById('adm-prod-title').value = '';
+    document.getElementById('adm-prod-badge').value = 'Nuevo 2026';
+    document.getElementById('adm-prod-offer').value = '';
+    document.getElementById('adm-prod-img').value = '';
+    document.getElementById('adm-prod-specs').value = '';
+    document.getElementById('mk-prod-form-title').textContent = '➕ Agregar Nuevo Producto al Catálogo';
+    document.getElementById('adm-prod-msg').textContent = '';
+  }
+
+  function mkAdminEditProduct(sku) {
+    const p = mkServerProducts.find(x => x.sku === sku);
+    if (!p) return;
+    document.getElementById('adm-prod-orig-sku').value = p.sku;
+    document.getElementById('adm-prod-sku').value = p.sku;
+    document.getElementById('adm-prod-cat').value = p.catKey || 'laptop';
+    document.getElementById('adm-prod-price').value = p.price;
+    document.getElementById('adm-prod-stock').value = p.stock;
+    document.getElementById('adm-prod-title').value = p.title || p.name;
+    document.getElementById('adm-prod-badge').value = p.badge || 'Garantía Oficial';
+    document.getElementById('adm-prod-offer').value = p.offer || '';
+    document.getElementById('adm-prod-img').value = p.img || '';
+    document.getElementById('adm-prod-specs').value = (p.specs || '').replace(/\n/g, ' | ');
+    document.getElementById('mk-prod-form-title').textContent = '✏️ Editando Producto: ' + p.sku;
+    document.getElementById('adm-prod-msg').textContent = '';
+    document.getElementById('mk-prod-form-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  async function mkAdminSaveProduct() {
+    const msgEl = document.getElementById('adm-prod-msg');
+    const origSku = document.getElementById('adm-prod-orig-sku').value.trim();
+    const existing = mkServerProducts.find(x => x.sku === origSku) || {};
+    const title = document.getElementById('adm-prod-title').value.trim();
+    const price = Number(document.getElementById('adm-prod-price').value);
+    const stock = Math.max(0, parseInt(document.getElementById('adm-prod-stock').value || '0', 10));
+    if (!title || !(price > 0)) {
+      msgEl.textContent = '❌ Ingresa el nombre del producto y un precio mayor a S/ 0.';
+      msgEl.style.color = '#fca5a5';
+      return;
+    }
+    const specsRaw = document.getElementById('adm-prod-specs').value.trim();
+    const payload = {
+      action: 'save_product',
+      originalSku: origSku,
+      product: {
+        sku: document.getElementById('adm-prod-sku').value.trim(),
+        title: title,
+        name: title.length > 42 ? title.slice(0, 42) : title,
+        catKey: document.getElementById('adm-prod-cat').value,
+        catLabel: existing.catLabel || '',
+        price: price,
+        stock: stock,
+        badge: document.getElementById('adm-prod-badge').value.trim() || 'Garantía Oficial',
+        offer: document.getElementById('adm-prod-offer').value.trim(),
+        img: document.getElementById('adm-prod-img').value.trim(),
+        specs: specsRaw,
+        cpu: existing.cpu || specsRaw || 'Alto Rendimiento',
+        ram: existing.ram || 'DDR5',
+        storage: existing.storage || 'SSD NVMe',
+        gpu: existing.gpu || 'Gráficos Profesionales',
+        screen: existing.screen || 'Alta Definición'
+      }
+    };
+    try {
+      const res = await fetch('/mk-api.php', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        mkApplyServerState(data);
+        mkRenderAdminTable();
+        mkRenderAdminProductsTable();
+        mkAdminResetProdForm();
+        msgEl.textContent = `✅ Producto ${data.savedSku} guardado y actualizado en el catálogo.`;
+        msgEl.style.color = '#34d399';
+      } else {
+        msgEl.textContent = '❌ ' + (data.error || 'Error al guardar producto.');
+        msgEl.style.color = '#fca5a5';
+      }
+    } catch (e) {
+      msgEl.textContent = '❌ Error de conexión con el servidor.';
+      msgEl.style.color = '#fca5a5';
+    }
+  }
+
+  async function mkAdminDeleteProduct(sku) {
+    if (!confirm('¿Eliminar el producto ' + sku + ' del catálogo en vivo?')) return;
+    try {
+      const res = await fetch('/mk-api.php', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete_product', sku })
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        mkApplyServerState(data);
+        mkRenderAdminTable();
+        mkRenderAdminProductsTable();
+        const msgEl = document.getElementById('adm-prod-msg');
+        if (msgEl) { msgEl.textContent = `🗑️ Producto ${sku} eliminado del catálogo.`; msgEl.style.color = '#fde68a'; }
+      }
+    } catch (e) {}
+  }
+
+  async function mkAdminResetCatalog() {
+    if (!confirm('¿Restaurar los 16 equipos originales del catálogo y su stock inicial?')) return;
+    try {
+      const res = await fetch('/mk-api.php', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'reset_catalog' })
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        mkApplyServerState(data);
+        mkRenderAdminTable();
+        mkRenderAdminProductsTable();
+        const msgEl = document.getElementById('adm-prod-msg');
+        if (msgEl) { msgEl.textContent = '✅ Catálogo original de 16 equipos restaurado.'; msgEl.style.color = '#34d399'; }
+      }
+    } catch (e) {}
+  }
+
+  // ===== CRUD CUPONES (ADMIN) =====
+  function mkRenderAdminCouponsTable() {
+    const tbody = document.getElementById('mk-admin-coupons-tbody');
+    if (!tbody) return;
+    if (!mkServerCoupons.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="padding:18px; text-align:center; color:#94a3b8;">No hay cupones registrados. Crea uno arriba.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = mkServerCoupons.map(c => {
+      const tipoTxt = c.type === 'percent' ? 'Porcentaje (%)' : 'Monto Fijo (S/)';
+      const valTxt = c.type === 'percent' ? `${Number(c.value)}%` : `S/ ${Number(c.value).toLocaleString('es-PE',{minimumFractionDigits:2})}`;
+      const stHtml = c.active ? '<span class="mk-admin-badge-on">🟢 Activo</span>' : '<span class="mk-admin-badge-off">🔴 Inactivo</span>';
+      return `<tr style="border-bottom:1px solid rgba(56,189,248,0.16); background:#151e32;">
+        <td style="padding:10px; font-weight:900; color:#38bdf8; letter-spacing:1px;">${mkEscapeHtml(c.code)}</td>
+        <td style="padding:10px; color:#cbd5e1;">${tipoTxt}</td>
+        <td style="padding:10px; font-weight:800; color:#fde68a; font-size:0.95rem;">${valTxt}</td>
+        <td style="padding:10px; color:#e2e8f0;">${mkEscapeHtml(c.label || '')}</td>
+        <td style="padding:10px;">${stHtml}</td>
+        <td style="padding:10px; white-space:nowrap;">
+          <button type="button" onclick="mkAdminEditCoupon('${mkEscapeHtml(c.code)}')" style="background:#0284c7; color:#fff; border:none; border-radius:6px; padding:6px 10px; font-size:0.74rem; font-weight:700; cursor:pointer; margin-right:5px;">✏️ Editar</button>
+          <button type="button" onclick="mkAdminToggleCoupon('${mkEscapeHtml(c.code)}')" style="background:#334155; color:#fde68a; border:1px solid #64748b; border-radius:6px; padding:6px 10px; font-size:0.74rem; font-weight:700; cursor:pointer; margin-right:5px;">⚡ ${c.active ? 'Desactivar' : 'Activar'}</button>
+          <button type="button" onclick="mkAdminDeleteCoupon('${mkEscapeHtml(c.code)}')" style="background:#1e293b; color:#fca5a5; border:1px solid #ef4444; border-radius:6px; padding:6px 10px; font-size:0.74rem; font-weight:700; cursor:pointer;">🗑️ Eliminar</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  function mkAdminResetCouponForm() {
+    document.getElementById('adm-cpn-orig-code').value = '';
+    document.getElementById('adm-cpn-code').value = '';
+    document.getElementById('adm-cpn-type').value = 'percent';
+    document.getElementById('adm-cpn-val').value = '';
+    document.getElementById('adm-cpn-label').value = '';
+    document.getElementById('adm-cpn-active').value = 'true';
+    document.getElementById('mk-cpn-form-title').textContent = '🎟️ Crear o Editar Cupón de Descuento';
+    document.getElementById('adm-cpn-msg').textContent = '';
+  }
+
+  function mkAdminEditCoupon(code) {
+    const c = mkServerCoupons.find(x => x.code === code);
+    if (!c) return;
+    document.getElementById('adm-cpn-orig-code').value = c.code;
+    document.getElementById('adm-cpn-code').value = c.code;
+    document.getElementById('adm-cpn-type').value = c.type || 'percent';
+    document.getElementById('adm-cpn-val').value = c.value;
+    document.getElementById('adm-cpn-label').value = c.label || '';
+    document.getElementById('adm-cpn-active').value = c.active ? 'true' : 'false';
+    document.getElementById('mk-cpn-form-title').textContent = '✏️ Editando Cupón: ' + c.code;
+    document.getElementById('adm-cpn-msg').textContent = '';
+    document.getElementById('mk-coupon-form-box').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  async function mkAdminSaveCoupon() {
+    const msgEl = document.getElementById('adm-cpn-msg');
+    const code = document.getElementById('adm-cpn-code').value.trim().toUpperCase();
+    const type = document.getElementById('adm-cpn-type').value;
+    const value = Number(document.getElementById('adm-cpn-val').value);
+    const label = document.getElementById('adm-cpn-label').value.trim();
+    const active = document.getElementById('adm-cpn-active').value === 'true';
+    const origCode = document.getElementById('adm-cpn-orig-code').value.trim().toUpperCase();
+    if (!code || !(value > 0)) {
+      msgEl.textContent = '❌ Ingresa un código (ej. NAVIDAD10) y un valor mayor a 0.';
+      msgEl.style.color = '#fca5a5';
+      return;
+    }
+    try {
+      const res = await fetch('/mk-api.php', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'save_coupon', originalCode: origCode, coupon: { code, type, value, label, active } })
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        mkApplyServerState(data);
+        mkRenderAdminCouponsTable();
+        mkAdminResetCouponForm();
+        msgEl.textContent = `✅ Cupón ${data.savedCode} guardado y activo en la tienda.`;
+        msgEl.style.color = '#34d399';
+      } else {
+        msgEl.textContent = '❌ ' + (data.error || 'Error al guardar cupón.');
+        msgEl.style.color = '#fca5a5';
+      }
+    } catch (e) {
+      msgEl.textContent = '❌ Error de conexión con el servidor.';
+      msgEl.style.color = '#fca5a5';
+    }
+  }
+
+  async function mkAdminToggleCoupon(code) {
+    try {
+      const res = await fetch('/mk-api.php', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'toggle_coupon', code })
+      });
+      const data = await res.json();
+      if (data && data.ok) { mkApplyServerState(data); mkRenderAdminCouponsTable(); }
+    } catch (e) {}
+  }
+
+  async function mkAdminDeleteCoupon(code) {
+    if (!confirm('¿Eliminar el cupón ' + code + '?')) return;
+    try {
+      const res = await fetch('/mk-api.php', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete_coupon', code })
+      });
+      const data = await res.json();
+      if (data && data.ok) { mkApplyServerState(data); mkRenderAdminCouponsTable(); }
+    } catch (e) {}
+  }
+
+  async function mkAdminResetCoupons() {
+    if (!confirm('¿Restaurar los 3 cupones iniciales (NAVIDAD10 10%, UNI2026 15%, MKVIP S/ 200)?')) return;
+    try {
+      const res = await fetch('/mk-api.php', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'reset_coupons' })
+      });
+      const data = await res.json();
+      if (data && data.ok) { mkApplyServerState(data); mkRenderAdminCouponsTable(); }
+    } catch (e) {}
+  }
+
+  function mkRenderAdminTable() {
+    const kpiEl = document.getElementById('mk-admin-kpis');
+    const tbody = document.getElementById('mk-admin-orders-tbody');
+    const validOrders = mkServerOrders.filter(o => Number(o.status) !== 5);
+    const totalSales = validOrders.reduce((acc, o) => acc + (Number(o.total) || 0), 0);
+    const pendingCount = validOrders.filter(o => Number(o.status) < 4).length;
+    const totalStockUnits = Object.values(mkServerStock).reduce((a, b) => a + (Number(b) || 0), 0);
+
+    kpiEl.innerHTML = `
+      <div class="mk-kpi-card"><div style="font-size:0.76rem; color:#cbd5e1;">💰 Ventas Netas Activas (SUNAT)</div><div class="mk-kpi-val">S/ ${totalSales.toLocaleString('es-PE', {minimumFractionDigits:2, maximumFractionDigits:2})}</div></div>
+      <div class="mk-kpi-card"><div style="font-size:0.76rem; color:#cbd5e1;">🧾 Comprobantes Emitidos</div><div class="mk-kpi-val">${mkServerOrders.length} órdenes</div></div>
+      <div class="mk-kpi-card"><div style="font-size:0.76rem; color:#cbd5e1;">🚚 Pedidos en Curso / Por Entregar</div><div class="mk-kpi-val">${pendingCount} activos</div></div>
+      <div class="mk-kpi-card"><div style="font-size:0.76rem; color:#cbd5e1;">📦 Stock Disponible en Almacén</div><div class="mk-kpi-val">${totalStockUnits} und.</div></div>
+    `;
+
+    if (mkServerOrders.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9" style="padding:22px; text-align:center; color:#94a3b8; background:#151e32;">No hay órdenes registradas actualmente (<strong>0 pedidos</strong>). Realiza una compra desde el catálogo para verla aparecer aquí en tiempo real.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = mkServerOrders.map(ord => {
+      const itemsList = (ord.items || []).map(i => `<div>• ${i.qty}x ${i.name} (${i.sku})</div>`).join('');
+      const st = Number(ord.status) || 1;
+      const rowOpacity = (st === 5) ? 'opacity:0.65;' : '';
+      return `<tr style="border-bottom:1px solid rgba(245,196,81,0.2); background:#151e32; ${rowOpacity}">
+        <td style="padding:10px; font-weight:800; color:var(--xmas-gold);">${ord.orderNum}<br/><span style="font-size:0.7rem; color:#94a3b8; font-weight:400;">${ord.createdAt}</span></td>
+        <td style="padding:10px;"><strong style="color:#fff;">${ord.invoiceNum}</strong><br/><span style="font-size:0.7rem; color:#a7f3d0;">${ord.invoiceType}</span></td>
+        <td style="padding:10px;"><strong>${ord.customerName}</strong><br/><span style="font-size:0.73rem; color:var(--xmas-gold);">${ord.docType}: ${ord.docNum}</span> • 📱 ${ord.phone}</td>
+        <td style="padding:10px; font-size:0.76rem;"><strong>${ord.deliveryType}</strong><br/>${ord.address}</td>
+        <td style="padding:10px; font-size:0.76rem;">${ord.payMethod}<br/><span style="color:#34d399;">${ord.payRef}</span></td>
+        <td style="padding:10px; font-size:0.75rem;">${itemsList}</td>
+        <td style="padding:10px; font-weight:800; color:var(--xmas-gold); white-space:nowrap;">S/ ${Number(ord.total).toLocaleString('es-PE', {minimumFractionDigits:2})}</td>
+        <td style="padding:10px;">
+          <select onchange="mkAdminChangeStatus('${ord.orderNum}', this.value)" style="background:#090d16; color:#fff; border:1px solid var(--xmas-gold); border-radius:6px; padding:6px 8px; font-size:0.75rem;">
+            <option value="1" ${st === 1 ? 'selected' : ''}>1. 🟡 Orden Recibida</option>
+            <option value="2" ${st === 2 ? 'selected' : ''}>2. 📦 En Almacén</option>
+            <option value="3" ${st === 3 ? 'selected' : ''}>3. 🚚 En Camino</option>
+            <option value="4" ${st === 4 ? 'selected' : ''}>4. 🟢 Entregado</option>
+            <option value="5" ${st === 5 ? 'selected' : ''}>5. 🔴 Anulado (Nota de Crédito)</option>
+          </select>
+        </td>
+        <td style="padding:10px; display:flex; gap:5px; align-items:center;">
+          <button type="button" onclick="mkShowSunatInvoice('${ord.orderNum}')" style="background:#0284c7; color:#fff; border:1px solid var(--xmas-gold); border-radius:6px; padding:6px 9px; font-size:0.72rem; font-weight:700; cursor:pointer; white-space:nowrap;" title="Ver Boleta/Factura SUNAT">🖨️ SUNAT</button>
+          <button type="button" onclick="mkAdminDeleteOrder('${ord.orderNum}')" style="background:#1e293b; color:#fca5a5; border:1px solid #ef4444; border-radius:6px; padding:6px 8px; font-size:0.72rem; font-weight:700; cursor:pointer;" title="Eliminar orden y devolver stock">🗑️</button>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  async function mkAdminChangeStatus(orderNum, newStatus) {
+    try {
+      const res = await fetch('/mk-api.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'update_status', orderNum, status: Number(newStatus) })
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        mkServerStock = data.stock;
+        mkServerOrders = data.orders;
+        mkRenderCart();
+        mkRenderAdminTable();
+      }
+    } catch (e) {}
+  }
+
+  async function mkAdminDeleteOrder(orderNum) {
+    if (!confirm('¿Eliminar la orden ' + orderNum + ' y devolver sus equipos al stock?')) return;
+    try {
+      const res = await fetch('/mk-api.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete_order', orderNum })
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        mkServerStock = data.stock;
+        mkServerOrders = data.orders;
+        mkRenderCart();
+        mkRenderAdminTable();
+      }
+    } catch (e) {}
+  }
+
+  async function mkAdminClearOrders() {
+    if (!confirm('¿Vaciar todas las órdenes del servidor y restaurar el stock a 0 ventas?')) return;
+    try {
+      const res = await fetch('/mk-api.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'clear_orders' })
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        mkServerStock = data.stock;
+        mkServerOrders = data.orders;
+        mkRenderCart();
+        mkRenderAdminTable();
+      }
+    } catch (e) {}
+  }
+
+  async function mkAdminResetStock() {
+    try {
+      const res = await fetch('/mk-api.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'reset_stock' })
+      });
+      const data = await res.json();
+      if (data && data.ok) {
+        mkServerStock = data.stock;
+        mkRenderCart();
+        mkRenderAdminTable();
+        mkApplyServerState(data); mkRenderAdminProductsTable(); alert('✅ Se restauró el stock inicial de los equipos en el servidor.');
+      }
+    } catch (e) {}
+  }
+
+  function mkExportOrdersCSV() {
+    const headers = ['N_Orden', 'Tipo_Comprobante', 'Serie_SUNAT', 'Tipo_Doc', 'Num_Doc', 'Cliente_RazonSocial', 'Celular', 'Entrega', 'Direccion', 'Metodo_Pago', 'Referencia_Pago', 'Subtotal_PEN', 'IGV_PEN', 'Total_PEN', 'Estado', 'Fecha'];
+    const rows = mkServerOrders.map(o => [
+      o.orderNum, o.invoiceType, o.invoiceNum, o.docType, o.docNum,
+      `"${(o.customerName || '').replace(/"/g, '""')}"`,
+      o.phone, o.deliveryType,
+      `"${(o.address || '').replace(/"/g, '""')}"`,
+      `"${(o.payMethod || '').replace(/"/g, '""')}"`,
+      o.payRef, o.subtotal, o.igv, o.total,
+      `"${(o.statusText || '').replace(/"/g, '""')}"`,
+      o.createdAt
+    ].join(','));
+    const csvContent = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Reporte_Ventas_SUNAT_MemoryKings_2026.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  function mkCloseModal(id) {
+    document.getElementById(id)?.classList.remove('open');
+  }
+
+  function mkSetCat(cat, btn) {
+    activeCat = cat;
+    document.querySelectorAll('.mk-filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    mkFilter();
+  }
+
+  function mkFilter() {
+    const rawQ = (document.getElementById('mk-search-input')?.value || '').trim();
+    const q = rawQ.toLowerCase();
+
+    // Si escribe en el buscador y estaba en otra pestaña de categoría, activar "Todos" automáticamente
+    if (q && activeCat !== 'all') {
+      activeCat = 'all';
+      const allBtn = document.querySelector('.mk-filter-btn');
+      document.querySelectorAll('.mk-filter-btn').forEach(b => b.classList.remove('active'));
+      if (allBtn) allBtn.classList.add('active');
+    }
+
+    // 1. Filtrar tarjetas de la portada
+    document.querySelectorAll('.mk-card').forEach(c => {
+      const cat = c.getAttribute('data-cat');
+      const fullText = ((c.getAttribute('data-name') || '') + ' ' + (c.textContent || '')).toLowerCase();
+      const okCat = (activeCat === 'all' || cat === activeCat);
+      const okQ = (!q || fullText.includes(q));
+      c.style.display = (okCat && okQ) ? 'flex' : 'none';
+    });
+
+    // 2. Filtrar filas de la tabla en /catalogo (si estamos en /catalogo)
+    document.querySelectorAll('.mk-drupal-box tbody tr').forEach(tr => {
+      const rowText = (tr.textContent || '').toLowerCase();
+      tr.style.display = (!q || rowText.includes(q)) ? '' : 'none';
+    });
+
+    // 3. Mostrar desplegable instantáneo de resultados debajo del buscador
+    const dd = document.getElementById('mk-search-dropdown');
+    if (!dd) return;
+    if (!q) {
+      dd.style.display = 'none';
+      return;
+    }
+
+    const matches = Object.values(MK_PRODUCTS_DB).filter(p => {
+      const blob = `${p.sku} ${p.name} ${p.cat} ${p.cpu} ${p.ram} ${p.storage} ${p.gpu} ${p.screen}`.toLowerCase();
+      return blob.includes(q);
+    });
+
+    if (matches.length === 0) {
+      dd.innerHTML = `<div style="padding:10px; color:#fca5a5; font-size:0.82rem;">No se encontraron equipos para <strong>"${rawQ}"</strong>. Prueba con RTX, Ryzen, Lenovo, Dell, Monitor o Servidor.</div>`;
+    } else {
+      const itemsHtml = matches.map(p => {
+        const avail = mkGetAvailableStock(p.sku);
+        return `<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px; border-bottom:1px solid rgba(245,196,81,0.18);">
+          <div style="flex:1; cursor:pointer;" onclick="mkJumpToProduct('${p.sku}')">
+            <div style="font-weight:700; font-size:0.83rem; color:#fff;">${p.name}</div>
+            <div style="font-size:0.72rem; color:#cbd5e1;">${p.sku} • ${p.gpu} • <span style="color:#34d399;">Stock: ${avail}</span></div>
+            <div style="font-size:0.82rem; font-weight:800; color:var(--xmas-gold);">${mkFormatMoney(p.price)}</div>
+          </div>
+          <button type="button" class="mk-add" data-sku="${p.sku}" data-name="${p.name}" data-price="${p.price}" style="font-size:0.74rem; padding:6px 10px;">🛒 Agregar</button>
+        </div>`;
+      }).join('');
+      dd.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:4px 8px 8px 8px; border-bottom:1px solid var(--xmas-border); font-size:0.75rem; color:var(--xmas-gold);">
+          <strong>🔍 ${matches.length} equipo(s) encontrados para "${rawQ}"</strong>
+          <a href="javascript:void(0)" onclick="mkJumpToResults()" style="color:#34d399; font-weight:700; text-decoration:none;">Ver abajo ↓</a>
+        </div>
+        ${itemsHtml}
+      `;
+    }
+    dd.style.display = 'block';
+  }
+
+  function mkJumpToResults() {
+    const dd = document.getElementById('mk-search-dropdown');
+    if (dd) dd.style.display = 'none';
+    const target = document.getElementById('catalogo-equipos') || document.querySelector('.mk-drupal-box');
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function mkJumpToProduct(sku) {
+    const dd = document.getElementById('mk-search-dropdown');
+    if (dd) dd.style.display = 'none';
+    const btn = document.querySelector(`.mk-card .mk-add[data-sku="${sku}"]`) || document.querySelector(`td .mk-add[data-sku="${sku}"]`);
+    if (btn) {
+      const container = btn.closest('.mk-card') || btn.closest('tr');
+      if (container) {
+        container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        container.style.outline = '3px solid var(--xmas-gold)';
+        setTimeout(() => { container.style.outline = ''; }, 2200);
+        return;
+      }
+    }
+    window.location.href = '/catalogo';
+  }
+
+  document.addEventListener('click', function (e) {
+    const searchWrap = e.target.closest('.mk-search');
+    if (!searchWrap) {
+      const dd = document.getElementById('mk-search-dropdown');
+      if (dd) dd.style.display = 'none';
+    }
+    const addBtn = e.target.closest('.mk-add');
+    if (addBtn && addBtn.dataset.sku) {
+      e.preventDefault();
+      mkAdd(addBtn.dataset.sku, addBtn.dataset.name, Number(addBtn.dataset.price));
+    }
+  });
+
+  window.addEventListener('storage', function (e) {
+    if (e.key === MK_CART_KEY || e.key === MK_CMP_KEY) {
+      mkRenderCart();
+      mkUpdateCompareUI();
+    }
+  });
+  window.addEventListener('pageshow', () => { mkSyncFromServer(); mkInitCompareButtons(); });
+  document.addEventListener('DOMContentLoaded', () => { mkInitCompareButtons(); mkSyncFromServer(); });
+  mkInitCompareButtons();
+  mkSyncFromServer();
+</script>
+
+<!-- POPUP DE BIENVENIDA -->
+<div class="mk-ad-popup-back" id="mk-ad-popup-back">
+  <div class="mk-ad-popup">
+    <button type="button" class="mk-ad-popup-x" aria-label="Cerrar" onclick="mkAdClosePopup()">&#10005;</button>
+    <div style="font-size:2.4rem;">&#127873;</div>
+    <h3>&iexcl;Bienvenido a Memory Kings!</h3>
+    <p>Lleva tu pr&oacute;xima laptop o workstation con <strong id="mk-popup-disc">10% de descuento</strong> en tu primera compra.</p>
+    <div class="mk-ad-coupon" id="mk-popup-code">NAVIDAD10</div><br/>
+    <button type="button" class="mk-ad-cta" style="background:#38bdf8; color:#0f172a !important;" onclick="mkAdClosePopup(); document.getElementById('catalogo-equipos') && document.getElementById('catalogo-equipos').scrollIntoView({behavior:'smooth'});">Ver cat&aacute;logo con descuento</button>
+  </div>
+</div>
+<script>
+(function () {
+  var msgs = [
+    '\uD83C\uDF81 \u00BFVienes de TikTok? Usa tu c\u00f3digo promocional en el carrito',
+    '\uD83D\uDE9A Env\u00edo gratis en Lima por compras mayores a S/ 3,000',
+    '\uD83D\uDCB3 Hasta 12 cuotas con Visa y Mastercard \u2022 Yape y Plin aceptados'
+  ];
+  var mi = 0, msgEl = document.getElementById('mk-ad-msg');
+  function setMsg() {
+    if (msgEl && msgs.length) {
+      msgEl.style.opacity = 0;
+      setTimeout(function () {
+        msgEl.textContent = msgs[mi % msgs.length];
+        msgEl.style.opacity = 1;
+        mi = (mi + 1) % msgs.length;
+      }, 250);
+    }
+  }
+  if (msgEl) { msgEl.textContent = msgs[0]; mi = 1; setInterval(setMsg, 4500); }
+
+  window.mkUpdatePopupFromCoupons = function (coupons) {
+    if (!Array.isArray(coupons)) return;
+    var actives = coupons.filter(function (c) { return c && c.active; });
+    var main = actives.find(function (c) { return c.code === 'NAVIDAD10'; }) || actives[0];
+    var discEl = document.getElementById('mk-popup-disc');
+    var codeEl = document.getElementById('mk-popup-code');
+    if (main && discEl && codeEl) {
+      discEl.textContent = (main.type === 'percent')
+        ? (Number(main.value) + '% de descuento')
+        : ('S/ ' + Number(main.value).toFixed(2) + ' de descuento');
+      codeEl.textContent = main.code;
+    }
+  };
+  if (typeof mkServerCoupons !== 'undefined') { window.mkUpdatePopupFromCoupons(mkServerCoupons); }
+
+  // Popup de bienvenida (una vez por sesion, solo en portada)
+  window.mkAdClosePopup = function () {
+    var p = document.getElementById('mk-ad-popup-back'); if (p) p.classList.remove('open');
+    try { sessionStorage.setItem('mk_popup_seen', '1'); } catch (e) {}
+  };
+  var seen = false; try { seen = sessionStorage.getItem('mk_popup_seen') === '1'; } catch (e) {}
+  if (!seen && document.querySelector('.mk-hero')) {
+    setTimeout(function () { var p = document.getElementById('mk-ad-popup-back'); if (p) p.classList.add('open'); }, 1500);
+  }
+
+  var cur = 0, timer = null;
+  window.mkAdShow = function (i) {
+    var slides = document.querySelectorAll('.mk-ad-slide'), dots = document.querySelectorAll('.mk-ad-dot');
+    if (!slides.length) return;
+    cur = (i + slides.length) % slides.length;
+    slides.forEach(function (sl, k) { sl.classList.toggle('active', k === cur); });
+    dots.forEach(function (d, k) { d.classList.toggle('active', k === cur); });
+  };
+  window.mkAdGo = function (d) { mkAdShow(cur + d); clearInterval(timer); timer = setInterval(function () { mkAdShow(cur + 1); }, 5500); };
+  if (document.querySelector('.mk-ad-slide')) { timer = setInterval(function () { mkAdShow(cur + 1); }, 5500); }
+})();
+</script>

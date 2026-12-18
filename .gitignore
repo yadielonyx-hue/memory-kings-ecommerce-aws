@@ -1,0 +1,17 @@
+# Llaves privadas y secretos (NUNCA subir a GitHub)
+*.pem
+*.key
+*.ppk
+.env
+.env.*
+secrets/
+
+# Datos locales de runtime / caché
+mk_store_data.json
+*.log
+__pycache__/
+.DS_Store
+Thumbs.db
+
+
+*.docx

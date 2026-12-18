@@ -1,0 +1,133 @@
+{
+  "id": "mkPeruChatWorkflow01",
+  "name": "Chatbot Memory Kings Peru (Drupal Integration)",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {
+          "allowedOrigins": "*",
+          "responseMode": "lastNode"
+        }
+      },
+      "id": "c1a2b3c4-d5e6-4f7a-8b9c-0d1e2f3a4b5c",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        304
+      ],
+      "webhookId": "memory-kings-chat"
+    },
+    {
+      "parameters": {
+        "jsCode": "const item = $input.first().json;\nlet liveStoreInfo = '';\ntry {\n  const data = await this.helpers.httpRequest({\n    method: 'GET',\n    url: 'http://TU_IP_DRUPAL/mk-api.php?action=state',\n    json: true,\n    timeout: 4000\n  });\n  if (data && data.ok) {\n    const prodLines = Array.isArray(data.products) && data.products.length\n      ? data.products.map(p => `- ${p.title || p.name} (${p.sku}) [${p.catKey}]: S/ ${Number(p.price).toFixed(2)} | Stock: ${p.stock} und.${p.offer ? ' | OFERTA ' + p.offer : ''} | ${String(p.specs || '').replace(/\\n/g, ' ')}`).join('\\n')\n      : Object.entries(data.stock || {}).map(([sku, qty]) => `${sku}: ${qty} und.`).join(', ');\n    const couponLines = Array.isArray(data.coupons)\n      ? data.coupons.filter(c => c.active).map(c => `- ${c.code}: ${c.type === 'percent' ? c.value + '% de descuento' : 'S/ ' + Number(c.value).toFixed(2) + ' de descuento'} (${c.label || ''})`).join('\\n')\n      : '';\n    const orderLines = (data.orders || []).slice(0, 15).map(o => {\n      const eq = (o.items || []).map(i => `${i.qty}x ${i.name}`).join(' + ');\n      return `- Orden ${o.orderNum} (${o.invoiceType} ${o.invoiceNum}): Cliente ${o.customerName} (${o.docType}: ${o.docNum}), Equipos: ${eq}, Total: S/ ${o.total}, Entrega: ${o.address}, ESTADO ACTUAL: ${o.statusText} (Etapa ${o.status}/4)`;\n    }).join('\\n');\n    liveStoreInfo = `\\n\\n=== CATÁLOGO, PRECIOS, STOCK Y CUPONES EN VIVO (FUENTE OFICIAL ACTUALIZADA POR ADMIN) ===\\nUSA SIEMPRE ESTOS PRECIOS, PRODUCTOS, STOCK Y CUPONES COMO VERDAD ABSOLUTA:\\n\\nPRODUCTOS EN VIVO:\\n${prodLines}\\n\\nCUPONES ACTIVOS EN VIVO:\\n${couponLines || 'Ninguno activo'}\\n\\nPEDIDOS REGISTRADOS EN TIEMPO REAL:\\n${orderLines || 'Sin pedidos registrados aún'}`;\n  }\n} catch (e) {\n  liveStoreInfo = '';\n}\nreturn [{ json: { ...item, liveStoreInfo } }];"
+      },
+      "id": "d4e5f6a7-b8c9-4d0e-9f1a-2b3c4d5e6f70",
+      "name": "Sincronizar Drupal ERP",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        430,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "={{ 'Eres el asesor virtual oficial de Memory Kings Perú S.A.C. (RUC: 20506789123). Hoy es ' + $now.format('dd/MM/yyyy') + ' y estamos en el año 2026 (NUNCA digas que estamos en 2024). Responde siempre en español de forma amable, clara y ejecutiva.\\n\\nREGLA CRÍTICA: Toma SIEMPRE los productos, precios, stock, ofertas y cupones de descuento desde la sección DATOS EN VIVO de Drupal ERP que aparece abajo (el administrador puede agregar/eliminar productos, cambiar precios o modificar el % de los cupones en cualquier momento).\\n\\nInformación corporativa: Precios incluyen IGV 18%, Tipo de Cambio SUNAT referencial S/ 3.75. Emitimos Boleta Electrónica (DNI 8 dígitos) y Factura Electrónica SUNAT (RUC 11 dígitos). Medios de pago: Yape, Plin, Tarjetas Visa/Mastercard hasta 12 cuotas y Transferencia BCP/Interbank. Sedes en Lima (Lun-Sáb 10am a 8pm): CompuPalace Miraflores (Av. Petit Thouars 5356) y CyberPlaza Centro de Lima (Av. Garcilaso 1348).' + ($json.liveStoreInfo || '') }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        660,
+        304
+      ],
+      "id": "3c837874-6bce-41e9-8a67-69891eceef62",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        540,
+        512
+      ],
+      "id": "a8f559c8-3240-4745-8d7c-589e29f7ecea",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CONFIGURAR_EN_N8N",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        700,
+        512
+      ],
+      "id": "1c54cade-3853-4a11-849d-0d1526a57368",
+      "name": "Simple Memory"
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Sincronizar Drupal ERP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sincronizar Drupal ERP": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  }
+}
